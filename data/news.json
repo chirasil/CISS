@@ -21,6 +21,23 @@
     },
     {
       "kind": "news",
+      "date": "2–3 พ.ย. 2569",
+      "dateEn": "2–3 Nov 2026",
+      "tag": "ความร่วมมือ",
+      "tagEn": "Partnership",
+      "titleTh": "มจธ. ร่วมเป็นภาคี TSC และสังเกตการณ์ CDR ดาวเทียม TSC-1",
+      "titleEn": "KMUTT joins TSC and observes the TSC-1 satellite CDR",
+      "bodyTh": "มจธ. ได้รับเชิญไปสังเกตการณ์การทบทวนการออกแบบขั้นวิกฤต (CDR) ของดาวเทียม TSC-1 ที่ NARIT และเยี่ยมชมห้องปฏิบัติการ ห้องสะอาด และห้องควบคุมภารกิจ",
+      "bodyEn": "KMUTT was invited to observe the Critical Design Review of the TSC-1 satellite at NARIT and toured its laboratories, clean room and mission control room. Article in Thai.",
+      "link": "https://chirasil.github.io/thonburi-space/tsc1-cdr-2026.html",
+      "missions": [
+        "space"
+      ],
+      "iso": "2026-11-03",
+      "image": "https://chirasil.github.io/thonburi-space/images/tsc1-cdr-2026-1.jpg"
+    },
+    {
+      "kind": "news",
       "date": "31 ต.ค. 2569",
       "dateEn": "31 Oct 2026",
       "tag": "กิจกรรม",
