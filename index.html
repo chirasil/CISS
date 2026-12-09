@@ -1019,6 +1019,8 @@
   ['navlogo','herologo','footlogo'].forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML=EMBLEM;});
 
   document.getElementById('burger').addEventListener('click',()=>document.getElementById('navlinks').classList.toggle('open'));
+  // on mobile the open menu covers the top of the page, so close it once a link is chosen
+  document.getElementById('navlinks').addEventListener('click',e=>{ if(e.target.closest('a')) e.currentTarget.classList.remove('open'); });
 
   function esc(s){ return (s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
   function curLang(){ return document.documentElement.lang==='en'?'en':'th'; }
