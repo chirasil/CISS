@@ -308,6 +308,12 @@
   .mn-card h3{font-size:19px;line-height:1.4;color:var(--ink)}
   .mn-card p{font-size:14.5px;line-height:1.7;color:var(--ink2)}
   .mn-more{margin-top:auto;font-weight:600;font-size:14px;color:var(--leaf-d);text-decoration:none}
+  @media(min-width:900px){
+    /* a lone news card would fill half the row and leave the rest empty: put its video beside the text */
+    .mn-card:only-child:has(> .mn-vid){max-width:none;display:grid;grid-template-columns:minmax(0,520px) minmax(0,1fr);column-gap:34px;align-content:start;justify-items:start}
+    .mn-card:only-child:has(> .mn-vid) > *{grid-column:2}
+    .mn-card:only-child:has(> .mn-vid) > .mn-vid{grid-column:1;grid-row:1/span 6;width:100%}
+  }
   /* Mobile fold: long lists show their first items; a button reveals the rest. Desktop is untouched. */
   .fold-btn{display:none}
   @media(max-width:620px){
