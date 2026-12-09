@@ -78,7 +78,7 @@
   header{position:sticky;top:0;z-index:100;background:rgba(5,17,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
   .nav{display:flex;align-items:center;justify-content:space-between;height:68px}
   .brand{display:flex;align-items:center;gap:12px;font-family:var(--f-head);font-weight:700;color:#fff;letter-spacing:.06em;line-height:1.25}
-  .logo-box{width:42px;height:42px;border-radius:6px 18px 6px 18px;background:linear-gradient(135deg,var(--leaf-d),#0b4f5c);display:grid;place-items:center;border:1px solid var(--line2)}
+  .logo-box{width:42px;height:42px;border-radius:6px 18px 6px 18px;background:#1e6fc4;display:grid;place-items:center;border:1px solid var(--line2)}
   .logo-box svg{width:31px;height:31px}
   .brand small{display:block;font-family:var(--f-mono);font-weight:500;font-size:10px;color:var(--muted);letter-spacing:.18em;text-transform:uppercase}
   .nav-right{display:flex;align-items:center;gap:14px}
@@ -104,7 +104,7 @@
   .hero-scrim{position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,rgba(5,17,14,.78) 0%,rgba(5,17,14,.5) 42%,rgba(5,17,14,.12) 75%),linear-gradient(180deg,rgba(5,17,14,.5) 0%,transparent 22%,transparent 70%,rgba(5,17,14,.72) 100%)}
   .hero-inner{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(32px,6vw,88px);align-items:center}
   .hero-copy{padding:18px 0 14px}
-  .hero-logo{width:52px;height:52px;border-radius:6px 18px 6px 18px;margin:0 0 22px;background:linear-gradient(135deg,var(--leaf-d),#0b4f5c);display:grid;place-items:center;border:1px solid var(--line2);position:relative}
+  .hero-logo{width:52px;height:52px;border-radius:6px 18px 6px 18px;margin:0 0 22px;background:#1e6fc4;display:grid;place-items:center;border:1px solid var(--line2);position:relative}
   .hero-logo::after{content:"";position:absolute;inset:-7px;border-radius:9px 22px 9px 22px;border:1px dashed var(--line2)}
   .hero-logo svg{width:38px;height:38px}
   .hero-eyebrow{font-family:var(--f-head);font-size:clamp(15px,1.7vw,19px);font-weight:600;letter-spacing:.04em;color:#fff;margin-bottom:14px}
@@ -1020,12 +1020,12 @@
     };
   }
   const EMBLEM=`<svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <ellipse cx="20" cy="20" rx="16.5" ry="7.4" transform="rotate(-25 20 20)" stroke="#bff2dc" stroke-width="1.4" opacity="0.85"/>
+    <ellipse cx="20" cy="20" rx="16.5" ry="7.4" transform="rotate(-25 20 20)" stroke="#bfe0ff" stroke-width="1.4" opacity="0.85"/>
     <polygon points="20,11 28,15.5 28,24.5 20,29 12,24.5 12,15.5" stroke="#fff" stroke-width="2" stroke-linejoin="round" fill="rgba(255,255,255,0.12)"/>
     <path d="M16.3 20.4 l2.6 2.6 l5 -6" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
     <circle cx="30.4" cy="9.6" r="2.4" fill="#fff"/>
-    <path d="M27.9 9 q3 -2.3 5 0" stroke="#bff2dc" stroke-width="1.2" opacity="0.9"/>
-    <path d="M25.9 7.9 q4.3 -3.3 8 0" stroke="#bff2dc" stroke-width="1.2" opacity="0.65"/>
+    <path d="M27.9 9 q3 -2.3 5 0" stroke="#bfe0ff" stroke-width="1.2" opacity="0.9"/>
+    <path d="M25.9 7.9 q4.3 -3.3 8 0" stroke="#bfe0ff" stroke-width="1.2" opacity="0.65"/>
   </svg>`;
   ['navlogo','herologo','footlogo'].forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML=EMBLEM;});
 
