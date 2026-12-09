@@ -16,7 +16,7 @@
      Accent: amber = certification, cyan = fibre light, leaf = CISS. */
   :root{
     --void:#05110e;--deep:#081a15;--deep2:#0c241d;
-    --leaf:#3ddc97;--leaf-d:#12805a;--cyan:#42d3e8;--amber:#f0b445;--amber-d:#b97a12;--violet:#7a9cff;
+    --leaf:#3ddc97;--leaf-d:#12805a;--leaf-ink:#0f6f4e;--cyan:#42d3e8;--amber:#f0b445;--amber-d:#b97a12;--violet:#7a9cff;
     --paper:#f1f3ea;--paper2:#e6ebdd;--ink:#0c1f19;--ink2:#40554c;--rule:rgba(12,31,25,.14);
     --text:#eaf2ee;--soft:#b9cbc3;--muted:#7f968c;--line:rgba(160,214,190,.16);--line2:rgba(160,214,190,.3);
     --f-head:"Chakra Petch","IBM Plex Sans Thai",system-ui,sans-serif;
@@ -40,7 +40,7 @@
   .brand small{display:block;font-family:var(--f-mono);font-weight:500;font-size:9.5px;color:var(--muted);letter-spacing:1.4px;text-transform:uppercase;margin-top:3px}
   .logo{width:42px;height:42px;border-radius:6px 16px 6px 16px;background:linear-gradient(135deg,var(--leaf-d),#0b4f5c);display:grid;place-items:center;border:1px solid var(--line2);flex-shrink:0}
   .logo svg{width:28px;height:28px}
-  .hub-back{flex:none;font-family:var(--f-head);font-size:12.5px;font-weight:600;color:var(--soft);border:1px solid var(--line2);border-radius:999px;padding:6px 12px;margin-right:14px;white-space:nowrap;transition:.2s}
+  .hub-back{flex:none;display:inline-flex;align-items:center;min-height:40px;font-family:var(--f-head);font-size:13px;font-weight:600;color:var(--soft);border:1px solid var(--line2);border-radius:999px;padding:6px 12px;margin-right:14px;white-space:nowrap;transition:.2s}
   .hub-back:hover,.hub-back:focus-visible{color:#fff;border-color:var(--leaf);background:rgba(255,255,255,.06)}
   .brand{margin-right:auto}
   .nav-right{display:flex;align-items:center;gap:14px}
@@ -48,7 +48,7 @@
   .menu a{font-family:var(--f-head);font-size:13.5px;font-weight:500;color:var(--soft);padding:8px 9px;border-radius:6px;transition:.2s;white-space:nowrap}
   .menu a:hover{color:#fff;background:rgba(255,255,255,.06)}
   .lang-tog{display:flex;border:1px solid var(--line2);border-radius:6px;overflow:hidden}
-  .lang-tog button{font-family:var(--f-mono);font-size:11.5px;font-weight:600;background:none;border:0;color:var(--soft);padding:7px 10px;cursor:pointer}
+  .lang-tog button{min-width:40px;min-height:40px;font-family:var(--f-mono);font-size:13px;font-weight:600;background:none;border:0;color:var(--soft);padding:7px 10px;cursor:pointer}
   .lang-tog button.active{background:var(--leaf);color:#04231a}
   .btn{display:inline-flex;align-items:center;gap:9px;font-family:var(--f-head);font-weight:600;font-size:14.5px;padding:12px 22px;border-radius:6px;border:1px solid transparent;cursor:pointer;transition:transform .2s,background .2s,border-color .2s}
   .btn:hover{transform:translateY(-2px)}
@@ -56,14 +56,14 @@
   .btn-ghost{border-color:rgba(234,242,238,.35);color:#fff}
   .btn-ghost:hover{border-color:var(--amber);color:var(--amber)}
   header .btn{padding:9px 16px;font-size:13.5px;white-space:nowrap}
-  .burger{display:none;flex-direction:column;gap:5px;background:none;border:0;padding:8px;cursor:pointer}
+  .burger{display:none;flex-direction:column;gap:5px;align-items:center;justify-content:center;min-width:44px;min-height:44px;background:none;border:0;padding:8px;cursor:pointer}
   .burger span{width:22px;height:2px;background:#fff;border-radius:2px}
 
   /* hero */
   .hero{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse 90% 70% at 78% 30%,#0f3a35 0%,transparent 62%),linear-gradient(180deg,var(--void),var(--deep))}
   .hero::before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;opacity:.35;-webkit-mask-image:radial-gradient(ellipse at 30% 40%,#000 0%,transparent 72%);mask-image:radial-gradient(ellipse at 30% 40%,#000 0%,transparent 72%)}
   .hero-inner{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(24px,4vw,56px);align-items:center;padding-block:clamp(48px,7vw,84px) clamp(36px,5vw,56px)}
-  .pill{display:inline-flex;align-items:center;gap:10px;font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;color:var(--amber);border:1px solid rgba(240,180,69,.4);background:rgba(240,180,69,.08);padding:7px 14px;border-radius:999px;margin-bottom:22px}
+  .pill{display:inline-flex;align-items:center;gap:10px;font-family:var(--f-mono);font-size:13px;letter-spacing:.06em;color:var(--amber);border:1px solid rgba(240,180,69,.4);background:rgba(240,180,69,.08);padding:7px 14px;border-radius:999px;margin-bottom:22px}
   .pill .dot{width:7px;height:7px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 4px rgba(240,180,69,.2)}
   .hero h1{font-size:clamp(26px,3.5vw,44px);color:#fff;letter-spacing:0;margin-bottom:18px;text-wrap:balance}
   .hero .lead{font-size:clamp(15px,1.5vw,17.5px);color:var(--soft);max-width:36em;margin-bottom:28px}
@@ -72,7 +72,7 @@
   .hero-art{position:relative;aspect-ratio:1/.9}
   .hp{position:absolute;margin:0;overflow:hidden;border:1px solid var(--line2);background:var(--deep2);box-shadow:0 22px 46px rgba(0,0,0,.5)}
   .hp img{width:100%;height:100%;object-fit:cover}
-  .hp figcaption{position:absolute;left:10px;bottom:10px;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:rgba(5,17,14,.78);border:1px solid var(--line2);padding:4px 9px;border-radius:999px}
+  .hp figcaption{position:absolute;left:10px;bottom:10px;font-family:var(--f-mono);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:rgba(5,17,14,.78);border:1px solid var(--line2);padding:4px 9px;border-radius:999px}
   .hp-main{left:10%;top:0;width:78%;height:68%;border-radius:6px 110px 6px 6px}
   .hp-main figcaption{color:var(--cyan);bottom:auto;top:12px;left:12px}
   .hp-a{left:0;bottom:0;width:47%;aspect-ratio:4/3;border-radius:6px 6px 6px 40px}
@@ -93,9 +93,9 @@
   .sec{padding-block:clamp(60px,8vw,96px)}
   .paper{background:var(--paper);color:var(--ink)}
   .paper2{background:var(--paper2);color:var(--ink)}
-  .eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:var(--f-mono);font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--leaf);margin-bottom:12px}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:var(--f-mono);font-size:13px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--leaf);margin-bottom:12px}
   .eyebrow::before{content:"";width:26px;height:1px;background:currentColor;opacity:.6}
-  .paper .eyebrow,.paper2 .eyebrow{color:var(--leaf-d)}
+  .paper .eyebrow,.paper2 .eyebrow{color:var(--leaf-ink)}
   .sec-head{max-width:46em;margin-bottom:38px}
   .sec-head h2{font-size:clamp(24px,3.3vw,36px);margin-bottom:12px;text-wrap:balance}
   .sec-head p{color:var(--soft)}
@@ -108,7 +108,7 @@
   .about-text strong{color:var(--ink);font-weight:600}
   .feature-list{list-style:none;margin-top:22px;border-top:1px solid var(--rule)}
   .feature-list li{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-bottom:1px solid var(--rule);color:var(--ink);font-size:15px}
-  .check{width:22px;height:22px;border-radius:50%;background:var(--leaf-d);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:700;flex-shrink:0;margin-top:3px}
+  .check{width:22px;height:22px;border-radius:50%;background:var(--leaf-d);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:700;flex-shrink:0;margin-top:3px}
   .about-card{background:var(--deep);color:var(--text);border-radius:6px 44px 6px 6px;padding:30px 28px;border:1px solid var(--line2);position:relative;overflow:hidden}
   .about-card::after{content:"";position:absolute;right:-60px;top:-60px;width:180px;height:180px;border-radius:50%;border:1px solid var(--line2);box-shadow:0 0 0 26px rgba(61,220,151,.05),0 0 0 54px rgba(61,220,151,.03)}
   .about-card h3{font-size:19px;color:#fff;margin-bottom:8px}
@@ -126,25 +126,25 @@
   .tcard figure{position:relative;margin:0;aspect-ratio:16/10;overflow:hidden;border-bottom:1px solid var(--line);background:var(--deep2)}
   .tcard figure img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
   .tcard:hover figure img{transform:scale(1.05)}
-  .tcard figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 8px;font-size:11px;color:#dfe9e4;background:linear-gradient(transparent,rgba(5,17,14,.9))}
+  .tcard figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 8px;font-size:13px;color:#dfe9e4;background:linear-gradient(transparent,rgba(5,17,14,.9))}
   .tbody{padding:22px 22px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
-  .tkick{font-family:var(--f-mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--c)}
+  .tkick{font-family:var(--f-mono);font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--c)}
   .tcard h3{font-size:20px;color:#fff}
   .tcard p{font-size:14.5px;color:var(--soft)}
   .tlist{list-style:none;display:grid;gap:7px;margin-top:2px}
   .tlist li{position:relative;padding-left:16px;font-size:13.8px;color:var(--text)}
   .tlist li::before{content:"";position:absolute;left:0;top:.72em;width:7px;height:1.5px;background:var(--c)}
-  .tstat{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);font-size:12.8px;color:var(--soft);display:flex;gap:9px;align-items:flex-start}
+  .tstat{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--soft);display:flex;gap:9px;align-items:flex-start}
   .tstat i{width:8px;height:8px;border-radius:50%;background:var(--c);margin-top:.5em;flex-shrink:0}
   .flow{margin-top:44px;border:1px solid var(--line);border-radius:6px;background:rgba(255,255,255,.02);padding:clamp(18px,3vw,30px)}
   .flow h3{font-size:clamp(18px,2.2vw,23px);color:#fff;margin-bottom:6px}
   .flow>p{color:var(--soft);font-size:14.5px;max-width:48em}
   .flow-pic{margin:20px 0 0;border:1px solid var(--line2);border-radius:6px 48px 6px 6px;overflow:hidden;background:var(--void)}
   .flow-pic img{width:100%;height:auto;display:block}
-  .flow-pic figcaption{padding:10px 14px;font-size:12px;color:var(--muted);border-top:1px solid var(--line)}
+  .flow-pic figcaption{padding:10px 14px;font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
   .legend{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;counter-reset:lg;margin-top:22px}
   .legend li{counter-increment:lg;position:relative;font-size:13px;color:var(--soft);line-height:1.55}
-  .legend li::before{content:counter(lg);position:absolute;left:8px;top:8px;z-index:2;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--amber);color:#2a1a02;font-family:var(--f-mono);font-size:12.5px;font-weight:600;box-shadow:0 4px 10px rgba(0,0,0,.4)}
+  .legend li::before{content:counter(lg);position:absolute;left:8px;top:8px;z-index:2;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--amber);color:#2a1a02;font-family:var(--f-mono);font-size:13px;font-weight:600;box-shadow:0 4px 10px rgba(0,0,0,.4)}
   .legend li:not(:last-child)::after{content:"";position:absolute;right:-13px;top:calc((100% - 0px) * 0 + 12%);width:10px;height:10px;border-top:2px solid var(--amber);border-right:2px solid var(--amber);transform:rotate(45deg);z-index:2}
   .legend .ph{display:block;aspect-ratio:4/3;border-radius:6px;overflow:hidden;border:1px solid var(--line2);margin-bottom:10px;background:var(--deep2)}
   .legend .ph img{width:100%;height:100%;object-fit:cover}
@@ -164,7 +164,7 @@
   .ic-lg{width:60px;height:60px;border-radius:6px 20px 6px 20px;background:var(--deep);color:var(--amber);display:grid;place-items:center;margin-bottom:18px}
   .ic-lg .ico{width:30px;height:30px}
   .card h3{font-size:21px;color:var(--ink)}
-  .card .sub{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--leaf-d);margin:4px 0 12px}
+  .card .sub{font-family:var(--f-mono);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--leaf-d);margin:4px 0 12px}
   .card p{color:var(--ink2);font-size:15px;margin-bottom:16px}
   .tags{display:flex;flex-wrap:wrap;gap:8px}
   .tag{font-size:13px;font-weight:500;padding:5px 12px;border-radius:999px;background:var(--paper);border:1px solid var(--rule);color:var(--ink)}
@@ -194,14 +194,14 @@
   .pf-feature .pf-media{aspect-ratio:auto;min-height:300px}
   .pf-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
   .pf-media img:not(.on){display:none}
-  .pf-badge{position:absolute;left:14px;top:14px;z-index:2;font-family:var(--f-mono);font-size:11px;font-weight:600;letter-spacing:.08em;background:var(--amber);color:#2a1a02;padding:5px 11px;border-radius:999px}
+  .pf-badge{position:absolute;left:14px;top:14px;z-index:2;font-family:var(--f-mono);font-size:13px;font-weight:600;letter-spacing:.08em;background:var(--amber);color:#2a1a02;padding:5px 11px;border-radius:999px}
   .pf-body{padding:22px 22px 24px}
   .pf-feature .pf-body{padding:clamp(24px,4vw,44px);display:flex;flex-direction:column;justify-content:center;gap:14px}
   .pf-body h4{font-size:18px;color:var(--ink);margin-bottom:8px}
   .pf-feature h4{font-size:clamp(20px,2.4vw,26px);color:#fff;margin:0}
   .pf-body p{font-size:14.5px;color:var(--ink2)}
   .pf-feature p{color:var(--soft);font-size:15px}
-  .seal{display:flex;align-items:center;gap:12px;font-family:var(--f-mono);font-size:12px;letter-spacing:.1em;color:var(--amber)}
+  .seal{display:flex;align-items:center;gap:12px;font-family:var(--f-mono);font-size:13px;letter-spacing:.1em;color:var(--amber)}
   .seal svg{width:44px;height:44px}
 
   /* gallery */
@@ -225,6 +225,11 @@
 
   /* contact */
   .contact-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;align-items:stretch}
+  .contact-actions{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 26px}
+  .contact-actions .btn{min-height:46px}
+  .btn-line{border-color:var(--ink);color:var(--ink)}
+  .btn-line:hover{background:var(--ink);color:#fff}
+  .ci-item a{color:var(--leaf-ink);text-decoration:underline;text-underline-offset:3px}
   .contact-info{display:grid;gap:12px}
   .ci-item{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--rule);border-radius:6px;padding:16px 18px}
   .ci-item .ic{width:42px;height:42px;border-radius:6px 14px 6px 14px;background:var(--deep);color:var(--amber);display:grid;place-items:center;flex-shrink:0}
@@ -237,14 +242,14 @@
   footer{background:var(--void);border-top:1px solid var(--line);padding-block:48px 34px}
   .foot-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr);gap:36px;margin-bottom:30px}
   .foot-brand p{font-size:14px;color:var(--soft);margin-top:16px;max-width:34em}
-  .foot-col h5{font-family:var(--f-mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--leaf);margin-bottom:14px}
+  .foot-col h5{font-family:var(--f-mono);font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--leaf);margin-bottom:14px}
   .foot-col a{display:block;font-size:14.5px;color:var(--soft);padding:4px 0}
   .foot-col a:hover{color:#fff}
-  .foot-bottom{border-top:1px solid var(--line);padding-top:20px;font-size:12.5px;color:var(--muted)}
-  .foot-credit{font-size:11.5px;color:#6d8379;margin-top:8px}
+  .foot-bottom{border-top:1px solid var(--line);padding-top:20px;font-size:13px;color:var(--muted)}
+  .foot-credit{font-size:13px;color:#6d8379;margin-top:8px}
 
   @media(max-width:1240px){.brand small{display:none}}
-  @media(max-width:1060px){.menu a{padding:8px 6px;font-size:12.5px} .nav-right{gap:10px}}
+  @media(max-width:1060px){.menu a{padding:8px 6px;font-size:13px} .nav-right{gap:10px}}
   @media(max-width:960px){
     .menu{display:none;position:absolute;top:70px;left:0;right:0;flex-direction:column;gap:0;background:var(--void);border-bottom:1px solid var(--line);padding:10px 20px 18px}
     .menu.open{display:flex}
@@ -267,7 +272,7 @@
     .foot-brand{grid-column:1/-1}
   }
   @media(max-width:620px){
-    .nav{gap:10px} .hub-back{margin-right:0;padding:6px 10px;font-size:12px}
+    .nav{gap:10px} .hub-back{margin-right:0;padding:6px 10px;font-size:13px}
     header .btn{display:none}
     .brand small{display:none}
     .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -286,7 +291,7 @@
     .divider{width:100%;height:1px}
     .pf-grid{grid-template-columns:1fr}
     .gal-grid{grid-auto-rows:150px;gap:10px}
-    .gal-cap{font-size:12px;padding:20px 10px 9px}
+    .gal-cap{font-size:13px;padding:20px 10px 9px}
     .foot-grid{grid-template-columns:1fr}
   }
   @media (prefers-reduced-motion:reduce){
@@ -297,12 +302,23 @@
   .mnews-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
   .mn-card{background:#fff;border:1px solid var(--rule);border-radius:6px 44px 6px 6px;padding:26px 26px 28px;display:flex;flex-direction:column;gap:10px;min-width:0;max-width:640px}
   .mn-vid video{display:block;width:100%;aspect-ratio:16/9;border-radius:4px;background:#000}
-  .mn-vid small{display:block;margin-top:6px;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.03em;color:var(--ink2)}
-  .mn-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.04em;color:var(--ink2)}
-  .mn-tag{font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:3px 10px;border-radius:3px;background:#e3f4ea;color:var(--leaf-d);border:1px solid #bfe3cf}
+  .mn-vid small{display:block;margin-top:6px;font-family:var(--f-mono);font-size:13px;letter-spacing:.03em;color:var(--ink2)}
+  .mn-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-family:var(--f-mono);font-size:13px;letter-spacing:.04em;color:var(--ink2)}
+  .mn-tag{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:3px 10px;border-radius:3px;background:#e3f4ea;color:var(--leaf-ink);border:1px solid #bfe3cf}
   .mn-card h3{font-size:19px;line-height:1.4;color:var(--ink)}
   .mn-card p{font-size:14.5px;line-height:1.7;color:var(--ink2)}
   .mn-more{margin-top:auto;font-weight:600;font-size:14px;color:var(--leaf-d);text-decoration:none}
+  /* Mobile fold: long lists show their first items; a button reveals the rest. Desktop is untouched. */
+  .fold-btn{display:none}
+  @media(max-width:620px){
+    .folded[data-fold="1"]>:nth-child(n+2),.folded[data-fold="2"]>:nth-child(n+3),.folded[data-fold="4"]>:nth-child(n+5){display:none}
+    .fold-btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:46px;margin-top:16px;padding:10px 16px;border:1px solid currentColor;border-radius:4px;background:transparent;color:inherit;font:600 15px var(--f-body);cursor:pointer}
+    .fold-btn[hidden]{display:none}
+    .fold-btn:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+  }
+  /* Thai labels: IBM Plex Mono has no Thai glyphs, so they use the body face without tracking */
+  html[lang="th"] .brand small{font-family:var(--f-body);letter-spacing:0;font-size:12px;text-transform:none}
+  html[lang="th"] :is(.pill,.eyebrow,.tkick,.card .sub,.pf-badge,.seal,.foot-col h5,.mn-vid small,.mn-meta,.mn-tag){font-family:var(--f-body);letter-spacing:0}
 </style>
 </head>
 <body>
@@ -342,7 +358,7 @@
     <a href="index.html" class="hub-back" data-th="← หน้าหลัก" data-en="← CISS Hub">← หน้าหลัก</a>
     <a href="#home" class="brand">
       <div class="logo"><svg aria-hidden="true"><use href="#logo"/></svg></div>
-      <div>CISS<small>Space Innovation · Communications · Digital · Certification</small></div>
+      <div>CISS<small data-th="คุณวุฒิวิชาชีพ" data-en="Professional Qualification">คุณวุฒิวิชาชีพ</small></div>
     </a>
     <div class="nav-right">
       <nav>
@@ -357,7 +373,7 @@
         </ul>
       </nav>
       <div class="lang-tog"><button id="lang-th" class="active">TH</button><button id="lang-en">EN</button></div>
-      <a href="#contact" class="btn btn-primary" data-th="สมัครประเมิน" data-en="Apply">สมัครประเมิน</a>
+      <a href="#contact" class="btn btn-primary" data-th="ขอใบสมัคร" data-en="Get the Form">ขอใบสมัคร</a>
       <button class="burger" id="burger" aria-label="menu"><span></span><span></span><span></span></button>
     </div>
   </div>
@@ -371,7 +387,7 @@
       <h1 data-th="ยกระดับมาตรฐานวิชาชีพ<br>ด้วยการรับรองสมรรถนะบุคคล" data-en="Raising Professional Standards<br>Through Personnel Certification">ยกระดับมาตรฐานวิชาชีพ<br>ด้วยการรับรองสมรรถนะบุคคล</h1>
       <p class="lead" data-th="ศูนย์การศึกษาด้านการสื่อสารและการบริการครบวงจร (CISS) มจธ. องค์กรที่มีหน้าที่รับรองสมรรถนะของบุคคลตามมาตรฐานอาชีพ ร่วมกับสถาบันคุณวุฒิวิชาชีพ (องค์การมหาชน)" data-en="The Communications and Integrated Services Study Center (CISS), KMUTT — a body certifying personnel competency to occupational standards, in partnership with the Thailand Professional Qualification Institute (TPQI).">ศูนย์การศึกษาด้านการสื่อสารและการบริการครบวงจร (CISS) มจธ. องค์กรที่มีหน้าที่รับรองสมรรถนะของบุคคลตามมาตรฐานอาชีพ ร่วมกับสถาบันคุณวุฒิวิชาชีพ (องค์การมหาชน)</p>
       <div class="hero-actions">
-        <a href="#contact" class="btn btn-primary" data-th="สมัครประเมินสมรรถนะ" data-en="Apply for Assessment">สมัครประเมินสมรรถนะ</a>
+        <a href="#contact" class="btn btn-primary" data-th="ขอใบสมัครประเมินสมรรถนะ" data-en="Request an Application Form">ขอใบสมัครประเมินสมรรถนะ</a>
         <a href="#services" class="btn btn-ghost" data-th="ดูบริการทั้งหมด" data-en="View All Services">ดูบริการทั้งหมด</a>
       </div>
     </div>
@@ -427,9 +443,9 @@
       <p data-th="งานในอุตสาหกรรมดิจิทัลวันนี้เชื่อมถึงกันตั้งแต่ซอฟต์แวร์ที่ใช้ AI สายใยแก้วนำแสงที่ส่งข้อมูล ไปจนถึงจานรับสัญญาณดาวเทียมที่ปลายทางของผู้ใช้ มาตรฐานอาชีพทำให้ทักษะเหล่านี้วัดและรับรองได้" data-en="Work in the digital industry is now connected end to end: software that uses AI, the optical fibre that carries the data, and the satellite antenna at the user's premises. Occupational standards make these skills measurable and certifiable.">งานในอุตสาหกรรมดิจิทัลวันนี้เชื่อมถึงกันตั้งแต่ซอฟต์แวร์ที่ใช้ AI สายใยแก้วนำแสงที่ส่งข้อมูล ไปจนถึงจานรับสัญญาณดาวเทียมที่ปลายทางของผู้ใช้ มาตรฐานอาชีพทำให้ทักษะเหล่านี้วัดและรับรองได้</p>
     </div>
 
-    <div class="tech-grid">
+    <div class="tech-grid" data-fold="1">
       <article class="tcard t-ai">
-        <figure><img src="images/ai-compute.jpg" alt="" loading="lazy"><figcaption data-th="ซูเปอร์คอมพิวเตอร์ Pleiades · NASA Ames (ภาพประกอบ)" data-en="Pleiades supercomputer · NASA Ames (illustrative)">ซูเปอร์คอมพิวเตอร์ Pleiades · NASA Ames (ภาพประกอบ)</figcaption></figure>
+        <figure><img src="images/ai-compute.jpg" alt="ซูเปอร์คอมพิวเตอร์ Pleiades · NASA Ames (ภาพประกอบ)" data-alt-th="ซูเปอร์คอมพิวเตอร์ Pleiades · NASA Ames (ภาพประกอบ)" data-alt-en="Pleiades supercomputer · NASA Ames (illustrative)" loading="lazy"><figcaption data-th="ซูเปอร์คอมพิวเตอร์ Pleiades · NASA Ames (ภาพประกอบ)" data-en="Pleiades supercomputer · NASA Ames (illustrative)">ซูเปอร์คอมพิวเตอร์ Pleiades · NASA Ames (ภาพประกอบ)</figcaption></figure>
         <div class="tbody">
           <span class="tkick">01 · Artificial Intelligence</span>
           <h3 data-th="ปัญญาประดิษฐ์ (AI)" data-en="Artificial Intelligence (AI)">ปัญญาประดิษฐ์ (AI)</h3>
@@ -443,7 +459,7 @@
       </article>
 
       <article class="tcard t-fo">
-        <figure><img src="images/11.jpg" alt="" loading="lazy"><figcaption data-th="ผู้เข้ารับการทดสอบงานใยแก้วนำแสง · ภาพของศูนย์ CISS" data-en="A candidate at fibre-optic practical testing · CISS photo">ผู้เข้ารับการทดสอบงานใยแก้วนำแสง · ภาพของศูนย์ CISS</figcaption></figure>
+        <figure><img src="images/11.jpg" alt="ผู้เข้ารับการทดสอบงานใยแก้วนำแสง · ภาพของศูนย์ CISS" data-alt-th="ผู้เข้ารับการทดสอบงานใยแก้วนำแสง · ภาพของศูนย์ CISS" data-alt-en="A candidate at fibre-optic practical testing · CISS photo" loading="lazy"><figcaption data-th="ผู้เข้ารับการทดสอบงานใยแก้วนำแสง · ภาพของศูนย์ CISS" data-en="A candidate at fibre-optic practical testing · CISS photo">ผู้เข้ารับการทดสอบงานใยแก้วนำแสง · ภาพของศูนย์ CISS</figcaption></figure>
         <div class="tbody">
           <span class="tkick">02 · Fiber Optics</span>
           <h3 data-th="ใยแก้วนำแสง" data-en="Fiber Optics">ใยแก้วนำแสง</h3>
@@ -457,7 +473,7 @@
       </article>
 
       <article class="tcard t-leo">
-        <figure><img src="images/leo-terminal.jpg" alt="" loading="lazy"><figcaption data-th="จานผู้ใช้ปลายทางแบบแผ่นเรียบ (ภาพประกอบ) · Ka23 13, CC BY 4.0" data-en="Flat-panel user terminals (illustrative) · Ka23 13, CC BY 4.0">จานผู้ใช้ปลายทางแบบแผ่นเรียบ (ภาพประกอบ) · Ka23 13, CC BY 4.0</figcaption></figure>
+        <figure><img src="images/leo-terminal.jpg" alt="จานผู้ใช้ปลายทางแบบแผ่นเรียบ (ภาพประกอบ) · Ka23 13, CC BY 4.0" data-alt-th="จานผู้ใช้ปลายทางแบบแผ่นเรียบ (ภาพประกอบ) · Ka23 13, CC BY 4.0" data-alt-en="Flat-panel user terminals (illustrative) · Ka23 13, CC BY 4.0" loading="lazy"><figcaption data-th="จานผู้ใช้ปลายทางแบบแผ่นเรียบ (ภาพประกอบ) · Ka23 13, CC BY 4.0" data-en="Flat-panel user terminals (illustrative) · Ka23 13, CC BY 4.0">จานผู้ใช้ปลายทางแบบแผ่นเรียบ (ภาพประกอบ) · Ka23 13, CC BY 4.0</figcaption></figure>
         <div class="tbody">
           <span class="tkick">03 · LEO User Terminal</span>
           <h3 data-th="จานรับสัญญาณดาวเทียม LEO สำหรับผู้ใช้ปลายทาง" data-en="LEO Satellite Antenna for End Users">จานรับสัญญาณดาวเทียม LEO สำหรับผู้ใช้ปลายทาง</h3>
@@ -475,7 +491,7 @@
       <h3 data-th="จากศูนย์ข้อมูลถึงมือผู้ใช้: ทุกช่วงต้องมีมืออาชีพ" data-en="From data centre to end user: every link needs a professional">จากศูนย์ข้อมูลถึงมือผู้ใช้: ทุกช่วงต้องมีมืออาชีพ</h3>
       <p data-th="ภาพรวมของเส้นทางข้อมูลที่เทคโนโลยีทั้งสามทำงานร่วมกัน" data-en="How the three technologies work together along the path of the data.">ภาพรวมของเส้นทางข้อมูลที่เทคโนโลยีทั้งสามทำงานร่วมกัน</p>
       <figure class="flow-pic">
-        <img src="images/pq-flow.jpg" alt="" loading="lazy" width="2000" height="900">
+        <img src="images/pq-flow.jpg" alt="ภาพเส้นทางข้อมูลจากศูนย์ข้อมูล ผ่านใยแก้วนำแสงและดาวเทียม LEO ถึงจานของผู้ใช้" data-alt-th="ภาพเส้นทางข้อมูลจากศูนย์ข้อมูล ผ่านใยแก้วนำแสงและดาวเทียม LEO ถึงจานของผู้ใช้" data-alt-en="The data path from the data centre, over optical fibre and a LEO satellite, to the user terminal" loading="lazy" width="2000" height="900">
         <figcaption data-th="ภาพตัดต่อจากภาพถ่ายจริง แสดงเส้นทางข้อมูลจากศูนย์ข้อมูล ผ่านใยแก้วนำแสงและสถานีเกตเวย์ ขึ้นสู่ดาวเทียม LEO แล้วลงมาที่จานของผู้ใช้" data-en="A composite of real photographs showing the data path: from the data centre, through optical fibre and the gateway, up to LEO satellites and down to the user's antenna">ภาพตัดต่อจากภาพถ่ายจริง แสดงเส้นทางข้อมูลจากศูนย์ข้อมูล ผ่านใยแก้วนำแสงและสถานีเกตเวย์ ขึ้นสู่ดาวเทียม LEO แล้วลงมาที่จานของผู้ใช้</figcaption>
       </figure>
       <ol class="legend">
@@ -556,12 +572,12 @@
       <h2 data-th="กิจกรรมและผลงานของศูนย์ฯ" data-en="Our Activities & Achievements">กิจกรรมและผลงานของศูนย์ฯ</h2>
       <p data-th="รวบรวมการจัดสอบ การอบรม การตรวจประเมินมาตรฐาน และความสำเร็จที่ผ่านมาของ CISS" data-en="A collection of CISS's examinations, training, standard audits, and past achievements.">รวบรวมการจัดสอบ การอบรม การตรวจประเมินมาตรฐาน และความสำเร็จที่ผ่านมาของ CISS</p>
     </div>
-    <div class="pf-grid">
+    <div class="pf-grid" data-fold="1">
 
       <div class="pf-feature">
         <div class="pf-media">
           <span class="pf-badge" data-th="รางวัลยอดเยี่ยม 2565" data-en="Excellence Award 2022">รางวัลยอดเยี่ยม 2565</span>
-          <img class="ph on" id="ph-feat" src="images/5.jpg" alt="" onerror="this.classList.remove('on')">
+          <img class="ph on" id="ph-feat" src="images/5.jpg" alt="รับรางวัลองค์กรรับรองสมรรถนะยอดเยี่ยม ประจำปี 2565" data-alt-th="รับรางวัลองค์กรรับรองสมรรถนะยอดเยี่ยม ประจำปี 2565" data-alt-en="Awarded Outstanding Certification Body of the Year 2022" onerror="this.classList.remove('on')">
         </div>
         <div class="pf-body">
           <div class="seal">
@@ -576,7 +592,7 @@
       <div class="pf-card">
         <div class="pf-media">
           <span class="pf-badge" data-th="การจัดสอบ" data-en="Examination">การจัดสอบ</span>
-          <img class="ph on" id="ph-fttx" src="images/4.jpg" alt="" loading="lazy" onerror="this.classList.remove('on')">
+          <img class="ph on" id="ph-fttx" src="images/4.jpg" alt="ประเมินสมรรถนะ FTTx ระดับ 2–3" data-alt-th="ประเมินสมรรถนะ FTTx ระดับ 2–3" data-alt-en="FTTx Competency Assessment, Level 2–3" loading="lazy" onerror="this.classList.remove('on')">
         </div>
         <div class="pf-body"><h4 data-th="ประเมินสมรรถนะ FTTx ระดับ 2–3" data-en="FTTx Competency Assessment, Level 2–3">ประเมินสมรรถนะ FTTx ระดับ 2–3</h4><p data-th="จัดการประเมินผู้ปฏิบัติงานด้านโครงข่ายใยแก้วนำแสง ทั้งช่างเดินสาย ช่างเทคนิค หัวหน้างาน และวิศวกร" data-en="Assessing fiber-optic network practitioners — cabling technicians, technical staff, supervisors, and engineers.">จัดการประเมินผู้ปฏิบัติงานด้านโครงข่ายใยแก้วนำแสง ทั้งช่างเดินสาย ช่างเทคนิค หัวหน้างาน และวิศวกร</p></div>
       </div>
@@ -584,7 +600,7 @@
       <div class="pf-card">
         <div class="pf-media">
           <span class="pf-badge" data-th="ภาคปฏิบัติ" data-en="Practical">ภาคปฏิบัติ</span>
-          <img class="ph on" id="ph-resk" src="images/3.jpg" alt="" loading="lazy" onerror="this.classList.remove('on')">
+          <img class="ph on" id="ph-resk" src="images/3.jpg" alt="การทดสอบภาคปฏิบัติด้านไฟเบอร์ออปติก" data-alt-th="การทดสอบภาคปฏิบัติด้านไฟเบอร์ออปติก" data-alt-en="Fiber-Optic Practical Testing" loading="lazy" onerror="this.classList.remove('on')">
         </div>
         <div class="pf-body"><h4 data-th="การทดสอบภาคปฏิบัติด้านไฟเบอร์ออปติก" data-en="Fiber-Optic Practical Testing">การทดสอบภาคปฏิบัติด้านไฟเบอร์ออปติก</h4><p data-th="ผู้เข้ารับการประเมินลงมือปฏิบัติจริงด้านการเข้าหัว เชื่อมต่อ และทดสอบสายใยแก้วนำแสงตามมาตรฐานอาชีพ" data-en="Candidates perform hands-on termination, splicing, and testing of fiber-optic cables to occupational standards.">ผู้เข้ารับการประเมินลงมือปฏิบัติจริงด้านการเข้าหัว เชื่อมต่อ และทดสอบสายใยแก้วนำแสงตามมาตรฐานอาชีพ</p></div>
       </div>
@@ -592,7 +608,7 @@
       <div class="pf-card">
         <div class="pf-media">
           <span class="pf-badge" data-th="ภาคทฤษฎี" data-en="Theory">ภาคทฤษฎี</span>
-          <img class="ph on" id="ph-exam" src="images/1.jpg" alt="" loading="lazy" onerror="this.classList.remove('on')">
+          <img class="ph on" id="ph-exam" src="images/1.jpg" alt="การสอบภาคทฤษฎีในศูนย์สอบ" data-alt-th="การสอบภาคทฤษฎีในศูนย์สอบ" data-alt-en="Theory Examination at the Test Center" loading="lazy" onerror="this.classList.remove('on')">
         </div>
         <div class="pf-body"><h4 data-th="การสอบภาคทฤษฎีในศูนย์สอบ" data-en="Theory Examination at the Test Center">การสอบภาคทฤษฎีในศูนย์สอบ</h4><p data-th="ผู้เข้ารับการประเมินทำข้อสอบปรนัยภายใต้การกำกับของเจ้าหน้าที่สอบที่ผ่านการรับรองมาตรฐาน" data-en="Candidates take the multiple-choice exam under the supervision of certified assessors.">ผู้เข้ารับการประเมินทำข้อสอบปรนัยภายใต้การกำกับของเจ้าหน้าที่สอบที่ผ่านการรับรองมาตรฐาน</p></div>
       </div>
@@ -609,33 +625,33 @@
       <h2 data-th="การอบรม จัดสอบ และพิธีรับรางวัล" data-en="Training, Examinations & Award Ceremonies">การอบรม จัดสอบ และพิธีรับรางวัล</h2>
       <p data-th="บรรยากาศกิจกรรมของศูนย์ฯ ทั้งการฝึกอบรม การทดสอบ และความสำเร็จที่ผ่านมา" data-en="Moments from CISS activities — training, testing, and past achievements.">บรรยากาศกิจกรรมของศูนย์ฯ ทั้งการฝึกอบรม การทดสอบ และความสำเร็จที่ผ่านมา</p>
     </div>
-    <div class="gal-grid">
+    <div class="gal-grid" data-fold="2">
       <div class="gal-item wide tall">
-        <img class="ph on" id="ph-g1" src="images/10.jpg" alt="" loading="lazy" onerror="this.classList.remove('on')">
+        <img class="ph on" id="ph-g1" src="images/10.jpg" alt="ภาพหมู่ผู้เข้าร่วมการประเมินและรับใบประกาศ" data-alt-th="ภาพหมู่ผู้เข้าร่วมการประเมินและรับใบประกาศ" data-alt-en="Group photo of candidates and certificate recipients" loading="lazy" onerror="this.classList.remove('on')">
         <div class="gal-cap" data-th="ภาพหมู่ผู้เข้าร่วมการประเมินและรับใบประกาศ" data-en="Group photo of candidates and certificate recipients">ภาพหมู่ผู้เข้าร่วมการประเมินและรับใบประกาศ</div>
       </div>
       <div class="gal-item tall">
-        <img class="ph on" id="ph-g6" src="images/7.jpg" alt="" loading="lazy" onerror="this.classList.remove('on')">
+        <img class="ph on" id="ph-g6" src="images/7.jpg" alt="รับมอบรางวัลร่วมกับทีมงาน" data-alt-th="รับมอบรางวัลร่วมกับทีมงาน" data-alt-en="Receiving the award with the team" loading="lazy" onerror="this.classList.remove('on')">
         <div class="gal-cap" data-th="รับมอบรางวัลร่วมกับทีมงาน" data-en="Receiving the award with the team">รับมอบรางวัลร่วมกับทีมงาน</div>
       </div>
       <div class="gal-item tall">
-        <img class="ph on" id="ph-g7" src="images/8.jpg" alt="" loading="lazy" onerror="this.classList.remove('on')">
+        <img class="ph on" id="ph-g7" src="images/8.jpg" alt="โล่ประกาศเกียรติคุณมาตรฐาน ISO/IEC 17024" data-alt-th="โล่ประกาศเกียรติคุณมาตรฐาน ISO/IEC 17024" data-alt-en="ISO/IEC 17024 plaque of honor" loading="lazy" onerror="this.classList.remove('on')">
         <div class="gal-cap" data-th="โล่ประกาศเกียรติคุณมาตรฐาน ISO/IEC 17024" data-en="ISO/IEC 17024 plaque of honor">โล่ประกาศเกียรติคุณมาตรฐาน ISO/IEC 17024</div>
       </div>
       <div class="gal-item">
-        <img class="ph on" id="ph-g2" src="images/9.jpg" alt="" loading="lazy" onerror="this.classList.remove('on')">
+        <img class="ph on" id="ph-g2" src="images/9.jpg" alt="อบรมเชิงปฏิบัติการไฟเบอร์ออปติก" data-alt-th="อบรมเชิงปฏิบัติการไฟเบอร์ออปติก" data-alt-en="Fiber-optic hands-on workshop" loading="lazy" onerror="this.classList.remove('on')">
         <div class="gal-cap" data-th="อบรมเชิงปฏิบัติการไฟเบอร์ออปติก" data-en="Fiber-optic hands-on workshop">อบรมเชิงปฏิบัติการไฟเบอร์ออปติก</div>
       </div>
       <div class="gal-item">
-        <img class="ph on" id="ph-g3" src="images/11.jpg" alt="" loading="lazy" onerror="this.classList.remove('on')">
+        <img class="ph on" id="ph-g3" src="images/11.jpg" alt="ผู้เข้ารับการทดสอบภาคปฏิบัติ" data-alt-th="ผู้เข้ารับการทดสอบภาคปฏิบัติ" data-alt-en="Candidates in practical testing" loading="lazy" onerror="this.classList.remove('on')">
         <div class="gal-cap" data-th="ผู้เข้ารับการทดสอบภาคปฏิบัติ" data-en="Candidates in practical testing">ผู้เข้ารับการทดสอบภาคปฏิบัติ</div>
       </div>
       <div class="gal-item">
-        <img class="ph on" id="ph-g4" src="images/2.jpg" alt="" loading="lazy" onerror="this.classList.remove('on')">
+        <img class="ph on" id="ph-g4" src="images/2.jpg" alt="ทดสอบการเข้าหัวสายไฟเบอร์" data-alt-th="ทดสอบการเข้าหัวสายไฟเบอร์" data-alt-en="Fiber cable termination test" loading="lazy" onerror="this.classList.remove('on')">
         <div class="gal-cap" data-th="ทดสอบการเข้าหัวสายไฟเบอร์" data-en="Fiber cable termination test">ทดสอบการเข้าหัวสายไฟเบอร์</div>
       </div>
       <div class="gal-item">
-        <img class="ph on" id="ph-g5" src="images/6.jpg" alt="" loading="lazy" onerror="this.classList.remove('on')">
+        <img class="ph on" id="ph-g5" src="images/6.jpg" alt="เวทีเสวนา “ถอดรหัสความสำเร็จ ISO/IEC 17024”" data-alt-th="เวทีเสวนา “ถอดรหัสความสำเร็จ ISO/IEC 17024”" data-alt-en="Panel: 'Decoding Success with ISO/IEC 17024'" loading="lazy" onerror="this.classList.remove('on')">
         <div class="gal-cap" data-th="เวทีเสวนา “ถอดรหัสความสำเร็จ ISO/IEC 17024”" data-en="Panel: 'Decoding Success with ISO/IEC 17024'">เวทีเสวนา “ถอดรหัสความสำเร็จ ISO/IEC 17024”</div>
       </div>
     </div>
@@ -649,7 +665,7 @@
       <svg class="deco" viewBox="0 0 420 220" aria-hidden="true" fill="none" stroke-linecap="round"><path d="M0 200 C120 200 150 60 420 40" stroke="#42d3e8" stroke-width="3"/><path d="M0 212 C140 212 170 90 420 76" stroke="#3ddc97" stroke-width="3"/><path d="M0 224 C160 224 190 120 420 112" stroke="#f0b445" stroke-width="3"/><path class="pulse" d="M0 200 C120 200 150 60 420 40" stroke="#fff" stroke-width="3"/></svg>
       <h2 data-th="พร้อมยกระดับสู่มืออาชีพแล้วหรือยัง?" data-en="Ready to Step Up as a Professional?">พร้อมยกระดับสู่มืออาชีพแล้วหรือยัง?</h2>
       <p data-th="สมัครเข้ารับการประเมินสมรรถนะตามมาตรฐานอาชีพ เพื่อการันตีความสามารถของคุณและองค์กร" data-en="Apply for competency assessment to occupational standards and certify your and your organization's capability.">สมัครเข้ารับการประเมินสมรรถนะตามมาตรฐานอาชีพ เพื่อการันตีความสามารถของคุณและองค์กร</p>
-      <a href="#contact" class="btn" data-th="ติดต่อสมัครประเมิน" data-en="Contact to Apply">ติดต่อสมัครประเมิน</a>
+      <a href="#contact" class="btn" data-th="ขอใบสมัครประเมิน" data-en="Request an Application Form">ขอใบสมัครประเมิน</a>
     </div>
   </div>
 </section>
@@ -672,10 +688,14 @@
       <h2 data-th="สอบถามข้อมูลและขอใบสมัคร" data-en="Inquiries & Application Requests">สอบถามข้อมูลและขอใบสมัคร</h2>
       <p data-th="ติดต่อศูนย์ฯ ได้ทุกวันจันทร์–ศุกร์ เวลา 8.30–16.30 น." data-en="Contact CISS Monday–Friday, 8:30–16:30.">ติดต่อศูนย์ฯ ได้ทุกวันจันทร์–ศุกร์ เวลา 8.30–16.30 น.</p>
     </div>
+    <div class="contact-actions">
+      <a class="btn btn-primary" href="mailto:ciss@mail.kmutt.ac.th?subject=%E0%B8%82%E0%B8%AD%E0%B9%83%E0%B8%9A%E0%B8%AA%E0%B8%A1%E0%B8%B1%E0%B8%84%E0%B8%A3%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B9%80%E0%B8%A1%E0%B8%B4%E0%B8%99%E0%B8%AA%E0%B8%A1%E0%B8%A3%E0%B8%A3%E0%B8%96%E0%B8%99%E0%B8%B0" data-th="ส่งอีเมลขอใบสมัคร" data-en="Email for the Form">ส่งอีเมลขอใบสมัคร</a>
+      <a class="btn btn-line" href="tel:024709629" data-th="โทร 02-470-9629" data-en="Call 02-470-9629">โทร 02-470-9629</a>
+    </div>
     <div class="contact-grid">
       <div class="contact-info">
         <div class="ci-item"><div class="ic"><svg class="ico"><use href="#i-phone"/></svg></div><div><b data-th="โทรศัพท์ / โทรสาร" data-en="Phone / Fax">โทรศัพท์ / โทรสาร</b><span data-th="โทร. 02-470-9629 · โทรสาร 02-470-9628" data-en="Tel. 02-470-9629 · Fax 02-470-9628">โทร. 02-470-9629 · โทรสาร 02-470-9628</span></div></div>
-        <div class="ci-item"><div class="ic"><svg class="ico"><use href="#i-mail"/></svg></div><div><b data-th="อีเมล" data-en="Email">อีเมล</b><span>ciss@mail.kmutt.ac.th</span></div></div>
+        <div class="ci-item"><div class="ic"><svg class="ico"><use href="#i-mail"/></svg></div><div><b data-th="อีเมล" data-en="Email">อีเมล</b><span><a href="mailto:ciss@mail.kmutt.ac.th?subject=%E0%B8%82%E0%B8%AD%E0%B9%83%E0%B8%9A%E0%B8%AA%E0%B8%A1%E0%B8%B1%E0%B8%84%E0%B8%A3%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B9%80%E0%B8%A1%E0%B8%B4%E0%B8%99%E0%B8%AA%E0%B8%A1%E0%B8%A3%E0%B8%A3%E0%B8%96%E0%B8%99%E0%B8%B0">ciss@mail.kmutt.ac.th</a></span></div></div>
         <div class="ci-item"><div class="ic"><svg class="ico"><use href="#i-fb"/></svg></div><div><b>Facebook</b><span>CISS</span></div></div>
         <div class="ci-item"><div class="ic"><svg class="ico"><use href="#i-pin"/></svg></div><div><b data-th="ที่อยู่" data-en="Address">ที่อยู่</b><span data-th="126 ถ.ประชาอุทิศ แขวงบางมด เขตทุ่งครุ กรุงเทพมหานคร 10140" data-en="126 Pracha Uthit Rd., Bang Mod, Thung Khru, Bangkok 10140">126 ถ.ประชาอุทิศ แขวงบางมด เขตทุ่งครุ กรุงเทพมหานคร 10140</span></div></div>
         <div class="ci-item"><div class="ic"><svg class="ico"><use href="#i-user"/></svg></div><div><b data-th="ฝ่ายทดสอบและประเมิน" data-en="Testing & Assessment Unit">ฝ่ายทดสอบและประเมิน</b><span data-th="นายอุทัย ละไม · โทร. 092-321-2123" data-en="Mr. Uthai Lamai · Tel. 092-321-2123">นายอุทัย ละไม · โทร. 092-321-2123</span></div></div>
@@ -727,6 +747,7 @@
       const v=lang==='en'?el.dataset.en:el.dataset.th;
       if(v!==undefined) el.innerHTML=v;
     });
+    document.querySelectorAll('img[data-alt-en]').forEach(i=>{ i.alt=lang==='en'?i.dataset.altEn:i.dataset.altTh; });
     document.getElementById('lang-th').classList.toggle('active',lang!=='en');
     document.getElementById('lang-en').classList.toggle('active',lang==='en');
     try{window.storage.set('ciss-lang',lang,false);}catch(e){}
@@ -757,6 +778,23 @@
     }).join('');
     sec.hidden=false;
   }).catch(function(){});
+})();
+</script>
+<script>
+/* Mobile fold: see the .fold-btn rules. The button counts the items itself, so lists filled later (news) stay correct. */
+(function(){
+  document.querySelectorAll('[data-fold]').forEach(function(box){
+    var keep=+box.getAttribute('data-fold'), open=false;
+    var btn=document.createElement('button'); btn.type='button'; btn.className='fold-btn';
+    box.classList.add('folded'); box.after(btn);
+    function label(){
+      var n=box.children.length; btn.hidden=n<=keep; btn.setAttribute('aria-expanded',String(open));
+      var th=open?'แสดงน้อยลง':'ดูทั้งหมด '+n+' รายการ', en=open?'Show fewer':'Show all '+n;
+      btn.setAttribute('data-th',th); btn.setAttribute('data-en',en); btn.textContent=document.documentElement.lang==='en'?en:th;
+    }
+    btn.addEventListener('click',function(){ open=!open; box.classList.toggle('folded',!open); label(); if(!open) box.scrollIntoView({block:'start'}); });
+    new MutationObserver(label).observe(box,{childList:true}); label();
+  });
 })();
 </script>
 </body>

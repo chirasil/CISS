@@ -16,7 +16,7 @@
      Accent: cyan = signal, leaf = CISS, amber = highlights, violet = space. */
   :root{
     --void:#05110e;--deep:#081a15;--deep2:#0c241d;
-    --leaf:#3ddc97;--leaf-d:#12805a;--cyan:#42d3e8;--cyan-d:#0b6f80;--amber:#f0b445;--violet:#7a9cff;
+    --leaf:#3ddc97;--leaf-d:#12805a;--leaf-ink:#0f6f4e;--cyan:#42d3e8;--cyan-d:#0b6f80;--amber:#f0b445;--violet:#7a9cff;
     --paper:#f1f3ea;--paper2:#e6ebdd;--ink:#0c1f19;--ink2:#40554c;--rule:rgba(12,31,25,.14);
     --text:#eaf2ee;--soft:#b9cbc3;--muted:#7f968c;--line:rgba(160,214,190,.16);--line2:rgba(160,214,190,.3);
     --f-head:"Chakra Petch","IBM Plex Sans Thai",system-ui,sans-serif;
@@ -44,7 +44,7 @@
   .brand small .en,.brand small .th{font:inherit}
   .logo{width:42px;height:42px;border-radius:6px 16px 6px 16px;background:linear-gradient(135deg,var(--leaf-d),#0b4f5c);display:grid;place-items:center;border:1px solid var(--line2);flex-shrink:0}
   .logo svg{width:28px;height:28px}
-  .hub-back{flex:none;font-family:var(--f-head);font-size:12.5px;font-weight:600;color:var(--soft);border:1px solid var(--line2);border-radius:999px;padding:6px 12px;margin-right:14px;white-space:nowrap;transition:.2s}
+  .hub-back{flex:none;display:inline-flex;align-items:center;min-height:40px;font-family:var(--f-head);font-size:13px;font-weight:600;color:var(--soft);border:1px solid var(--line2);border-radius:999px;padding:6px 12px;margin-right:14px;white-space:nowrap;transition:.2s}
   .hub-back .th,.hub-back .en{font:inherit}
   .hub-back:hover,.hub-back:focus-visible{color:#fff;border-color:var(--leaf);background:rgba(255,255,255,.06)}
   .nav-links{display:flex;align-items:center;gap:2px}
@@ -52,21 +52,21 @@
   .nav-links>a:hover{color:#fff;background:rgba(255,255,255,.06)}
   .nav-right{display:flex;align-items:center;gap:10px}
   .toggle{display:flex;border:1px solid var(--line2);border-radius:6px;overflow:hidden}
-  .toggle button{font-family:var(--f-mono);font-size:11.5px;font-weight:600;background:none;border:0;color:var(--soft);padding:7px 10px;cursor:pointer}
+  .toggle button{min-width:40px;min-height:40px;font-family:var(--f-mono);font-size:13px;font-weight:600;background:none;border:0;color:var(--soft);padding:7px 10px;cursor:pointer}
   .toggle button.active{background:var(--leaf);color:#04231a}
-  .burger{display:none;background:none;border:1px solid var(--line2);color:#fff;font-size:18px;line-height:1;padding:8px 11px;border-radius:6px;cursor:pointer}
+  .burger{display:none;min-width:44px;min-height:44px;background:none;border:1px solid var(--line2);color:#fff;font-size:18px;line-height:1;padding:8px 11px;border-radius:6px;cursor:pointer}
 
   /* hero */
   .hero{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse 90% 70% at 78% 30%,#0d3b44 0%,transparent 62%),linear-gradient(180deg,var(--void),var(--deep))}
   .hero::before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;opacity:.35;-webkit-mask-image:radial-gradient(ellipse at 30% 40%,#000 0%,transparent 72%);mask-image:radial-gradient(ellipse at 30% 40%,#000 0%,transparent 72%)}
   .hero-content{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(24px,4vw,56px);align-items:center;padding-block:clamp(48px,7vw,88px)}
-  .badge{display:inline-flex;align-items:center;gap:10px;font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;color:var(--cyan);border:1px solid rgba(66,211,232,.4);background:rgba(66,211,232,.08);padding:7px 14px;border-radius:999px;margin-bottom:22px}
+  .badge{display:inline-flex;align-items:center;gap:10px;font-family:var(--f-mono);font-size:13px;letter-spacing:.06em;color:var(--cyan);border:1px solid rgba(66,211,232,.4);background:rgba(66,211,232,.08);padding:7px 14px;border-radius:999px;margin-bottom:22px}
   .badge i{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 4px rgba(66,211,232,.2)}
   .hero h1{font-size:clamp(28px,3.9vw,48px);color:#fff;margin-bottom:8px;text-wrap:balance}
-  .sub-en{font-family:var(--f-mono);font-size:clamp(11.5px,1.4vw,13.5px);letter-spacing:.1em;text-transform:uppercase;color:var(--leaf);margin-bottom:18px}
+  .sub-en{font-family:var(--f-mono);font-size:clamp(13px,1.4vw,13.5px);letter-spacing:.1em;text-transform:uppercase;color:var(--leaf);margin-bottom:18px}
   .hero .lead{font-size:clamp(15px,1.5vw,17px);color:var(--soft);max-width:38em;margin-bottom:22px}
   .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
-  .chip{font-family:var(--f-mono);font-size:12px;letter-spacing:.03em;padding:6px 12px;border-radius:999px;border:1px solid var(--line2);color:var(--text);background:rgba(255,255,255,.03)}
+  .chip{font-family:var(--f-mono);font-size:13px;letter-spacing:.03em;padding:6px 12px;border-radius:999px;border:1px solid var(--line2);color:var(--text);background:rgba(255,255,255,.03)}
   .cta{display:inline-flex;align-items:center;gap:9px;font-family:var(--f-head);font-weight:600;font-size:14.5px;padding:12px 22px;border-radius:6px;background:var(--cyan);color:#04262c;transition:transform .2s}
   .cta:hover{transform:translateY(-2px)}
   .hero-art{margin:0;border:1px solid var(--line2);border-radius:6px 110px 6px 6px;overflow:hidden;box-shadow:0 26px 60px rgba(0,0,0,.5);background:var(--deep2)}
@@ -86,9 +86,9 @@
   .sec{padding-block:clamp(60px,8vw,96px)}
   .paper{background:var(--paper);color:var(--ink)}
   .paper2{background:var(--paper2);color:var(--ink)}
-  .eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:var(--f-mono);font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--leaf);margin-bottom:12px}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:var(--f-mono);font-size:13px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--leaf);margin-bottom:12px}
   .eyebrow::before{content:"";width:26px;height:1px;background:currentColor;opacity:.6}
-  .paper .eyebrow,.paper2 .eyebrow{color:var(--leaf-d)}
+  .paper .eyebrow,.paper2 .eyebrow{color:var(--leaf-ink)}
   .sec-head{max-width:48em;margin-bottom:38px}
   .sec-head h2{font-size:clamp(24px,3.2vw,36px);margin-bottom:12px;text-wrap:balance}
   .sec-head p{color:var(--soft)}
@@ -105,7 +105,7 @@
   .card .ic{width:58px;height:58px;border-radius:6px 20px 6px 20px;background:var(--deep);color:var(--cyan);display:grid;place-items:center;margin-bottom:18px}
   .card .ic .ico{width:30px;height:30px}
   .card h3{font-size:20px;color:var(--ink)}
-  .h3-en{display:block;font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--leaf-d);margin:5px 0 14px}
+  .h3-en{display:block;font-family:var(--f-mono);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--leaf-d);margin:5px 0 14px}
   .card ul,.show-txt ul,.policy ul{list-style:none;display:grid}
   .card li{position:relative;padding:10px 0 10px 18px;border-top:1px solid var(--rule);font-size:14.5px;color:var(--ink)}
   .card li::before{content:"";position:absolute;left:0;top:1.35em;width:8px;height:1.5px;background:var(--c)}
@@ -126,10 +126,10 @@
   .parallax{isolation:isolate;overflow:hidden;padding-block:clamp(84px,12vw,150px);text-align:center}
   .parallax .bg{position:absolute;inset:0;z-index:-2;background:url("images/ts-hero-bangkok.jpg") center/cover no-repeat}
   .parallax::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(var(--paper2) 0,rgba(5,17,14,.55) 16%,rgba(5,17,14,.62) 70%,var(--paper) 100%)}
-  .parallax .tag,.spotlight .tag{display:inline-block;font-family:var(--f-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);border:1px solid rgba(240,180,69,.45);padding:6px 14px;border-radius:999px;margin-bottom:18px;background:rgba(5,17,14,.5)}
+  .parallax .tag,.spotlight .tag{display:inline-block;font-family:var(--f-mono);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);border:1px solid rgba(240,180,69,.45);padding:6px 14px;border-radius:999px;margin-bottom:18px;background:rgba(5,17,14,.5)}
   .parallax h2{font-size:clamp(26px,4vw,46px);color:#fff;margin-bottom:14px;text-wrap:balance;text-shadow:0 2px 22px rgba(0,0,0,.6)}
   .parallax p{color:#e4efe9;max-width:44em;margin-inline:auto;font-size:clamp(15px,1.6vw,17.5px);text-shadow:0 1px 14px rgba(0,0,0,.7)}
-  .parallax .credit-img{position:absolute;right:16px;bottom:10px;font-family:var(--f-mono);font-size:10.5px;color:rgba(12,31,25,.6)}
+  .parallax .credit-img{position:absolute;right:16px;bottom:10px;font-family:var(--f-mono);font-size:13px;color:rgba(12,31,25,.6)}
 
   /* policy */
   .policy-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
@@ -137,7 +137,7 @@
   .policy:hover{box-shadow:0 18px 40px rgba(12,31,25,.12)}
   .org{display:flex;align-items:center;gap:14px;font-family:var(--f-head);font-weight:600;font-size:19px;color:var(--ink)}
   .flag{width:46px;height:46px;border-radius:6px 16px 6px 16px;background:var(--deep);color:var(--amber);display:grid;place-items:center;flex-shrink:0}
-  .yr{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;color:var(--leaf-d);margin:10px 0 12px 60px}
+  .yr{font-family:var(--f-mono);font-size:13px;letter-spacing:.08em;color:var(--leaf-d);margin:10px 0 12px 60px}
   .policy li{position:relative;padding:11px 0 11px 18px;border-top:1px solid var(--rule);font-size:14.5px;color:var(--ink)}
   .policy li::before{content:"";position:absolute;left:0;top:1.42em;width:8px;height:1.5px;background:var(--amber)}
 
@@ -155,7 +155,7 @@
   .future{background:linear-gradient(180deg,var(--deep),var(--void))}
   .spotlight{border:1px solid var(--line2);border-radius:6px 64px 6px 6px;padding:clamp(22px,4vw,48px);background:radial-gradient(ellipse 70% 60% at 80% 0,rgba(122,156,255,.14),transparent 70%),rgba(255,255,255,.02)}
   .spotlight h2{font-size:clamp(24px,3.4vw,38px);color:#fff;text-wrap:balance}
-  .h2en{font-family:var(--f-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--leaf);margin:8px 0 16px}
+  .h2en{font-family:var(--f-mono);font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--leaf);margin:8px 0 16px}
   .spotlight>p{color:var(--soft);max-width:50em}
   .spotlight>p strong{color:#fff;font-weight:600}
   .sagin-svg{width:100%;height:auto;display:block;margin:28px 0 6px;border:1px solid var(--line2);border-radius:6px 48px 6px 6px;background:var(--void)}
@@ -177,7 +177,7 @@
   .bridge-note strong{color:#fff;font-weight:600}
   .bridge-note a{color:var(--amber);border-bottom:1px solid rgba(240,180,69,.5)}
   .research-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
-  .rtag{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.04em;padding:6px 12px;border-radius:999px;border:1px solid rgba(66,211,232,.4);color:var(--cyan);background:rgba(66,211,232,.06)}
+  .rtag{font-family:var(--f-mono);font-size:13px;letter-spacing:.04em;padding:6px 12px;border-radius:999px;border:1px solid rgba(66,211,232,.4);color:var(--cyan);background:rgba(66,211,232,.06)}
 
   /* publications */
   .pub-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid var(--rule);border-radius:6px;background:#fff;overflow:hidden;margin-bottom:26px}
@@ -194,17 +194,17 @@
   footer{background:var(--void);border-top:1px solid var(--line);padding-block:48px 34px}
   .foot-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr);gap:36px;margin-bottom:26px}
   .foot-brand{display:flex;align-items:center;gap:12px;font-family:var(--f-head);font-weight:700;font-size:17px;color:#fff;line-height:1.3}
-  .foot-brand small{display:block;font-family:var(--f-body);font-weight:400;font-size:12.5px;color:var(--muted)}
+  .foot-brand small{display:block;font-family:var(--f-body);font-weight:400;font-size:13px;color:var(--muted)}
   .foot-grid p{color:var(--soft);font-size:13.5px;margin-top:12px}
-  .foot-grid h4{font-family:var(--f-mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--leaf);margin-bottom:14px}
+  .foot-grid h4{font-family:var(--f-mono);font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--leaf);margin-bottom:14px}
   .foot-grid a{display:flex;align-items:center;gap:9px;font-size:14.5px;color:var(--soft);padding:4px 0}
   .foot-grid a[href]:hover{color:#fff}
   .foot-grid a .ico{width:16px;height:16px;color:var(--leaf)}
   .mission-links{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
   .mission-links a{font-size:13.5px;color:var(--soft);border:1px solid var(--line);border-radius:6px;padding:8px 14px;transition:.2s}
   .mission-links a:hover{color:#fff;border-color:var(--leaf)}
-  .copy{border-top:1px solid var(--line);padding-top:20px;font-size:12.5px;color:var(--muted)}
-  .credit{font-size:11.5px;color:#6d8379;margin-top:8px}
+  .copy{border-top:1px solid var(--line);padding-top:20px;font-size:13px;color:var(--muted)}
+  .credit{font-size:13px;color:#6d8379;margin-top:8px}
 
   .dash{stroke-dasharray:5 9;animation:dash 2.4s linear infinite}
   .pulse{stroke-dasharray:3 46;animation:dash2 2.8s linear infinite}
@@ -229,7 +229,7 @@
     .foot-grid>div:first-child{grid-column:1/-1}
   }
   @media(max-width:620px){
-    .nav-in{gap:10px} .hub-back{margin-right:0;padding:6px 10px;font-size:12px}
+    .nav-in{gap:10px} .hub-back{margin-right:0;padding:6px 10px;font-size:13px}
     .sagin-layers{grid-template-columns:1fr}
     .pub-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
     .stat:nth-child(odd){border-left:0}
@@ -248,12 +248,25 @@
   .mn-card{background:#fff;border:1px solid var(--rule);border-radius:6px 44px 6px 6px;padding:26px 26px 28px;display:flex;flex-direction:column;gap:10px;min-width:0;max-width:640px}
   .mn-vid video{display:block;width:100%;aspect-ratio:16/9;border-radius:4px;background:#000}
   .mn-vid img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:4px}
-  .mn-vid small{display:block;margin-top:6px;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.03em;color:var(--ink2)}
-  .mn-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.04em;color:var(--ink2)}
-  .mn-tag{font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:3px 10px;border-radius:3px;background:#e3f4ea;color:var(--leaf-d);border:1px solid #bfe3cf}
+  .mn-vid small{display:block;margin-top:6px;font-family:var(--f-mono);font-size:13px;letter-spacing:.03em;color:var(--ink2)}
+  .mn-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-family:var(--f-mono);font-size:13px;letter-spacing:.04em;color:var(--ink2)}
+  .mn-tag{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:3px 10px;border-radius:3px;background:#e3f4ea;color:var(--leaf-ink);border:1px solid #bfe3cf}
   .mn-card h3{font-size:19px;line-height:1.4;color:var(--ink)}
   .mn-card p{font-size:14.5px;line-height:1.7;color:var(--ink2)}
   .mn-more{margin-top:auto;font-weight:600;font-size:14px;color:var(--leaf-d);text-decoration:none}
+  /* Mobile fold: long lists show their first items; a button reveals the rest. Desktop is untouched. */
+  .fold-btn{display:none}
+  @media(max-width:620px){
+    .folded[data-fold="1"]>:nth-child(n+2),.folded[data-fold="2"]>:nth-child(n+3),.folded[data-fold="4"]>:nth-child(n+5){display:none}
+    .fold-btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:46px;margin-top:16px;padding:10px 16px;border:1px solid currentColor;border-radius:4px;background:transparent;color:inherit;font:600 15px var(--f-body);cursor:pointer}
+    .fold-btn[hidden]{display:none}
+    .fold-btn:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+  }
+  /* Thai labels: IBM Plex Mono has no Thai glyphs, so they use the body face without tracking */
+  html[lang="th"] .brand small{font-family:var(--f-body);letter-spacing:0;font-size:12px;text-transform:none}
+  /* In English mode these lines echo the Thai name, so they leave the mono face too */
+  html[lang="en"] :is(.sub-en,.h3-en,.h2en){font-family:var(--f-body);letter-spacing:0}
+  html[lang="th"] :is(.eyebrow,.yr,.foot-grid h4,.mn-vid small,.mn-meta,.mn-tag){font-family:var(--f-body);letter-spacing:0}
 </style>
 </head>
 <body class="lang-th">
@@ -338,7 +351,7 @@
     </div>
 
     <figure class="hero-art">
-      <img src="images/dg-hero-base.jpg" alt="" width="1400" height="1340">
+      <img src="images/dg-hero-base.jpg" alt="ภาพตัดต่อ: โครงข่ายสื่อสารตั้งแต่ดาวเทียม เสา 5G/6G ใยแก้วนำแสง จนถึงเคเบิลใต้น้ำ" data-alt-th="ภาพตัดต่อ: โครงข่ายสื่อสารตั้งแต่ดาวเทียม เสา 5G/6G ใยแก้วนำแสง จนถึงเคเบิลใต้น้ำ" data-alt-en="Composite image: a communications network from satellite and 5G/6G tower to optical fibre and submarine cable" width="1400" height="1340">
       <svg class="hero-fx" viewBox="0 0 1400 1340" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <filter id="hglow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
@@ -478,7 +491,7 @@
       <h2><span class="th">บทบาทเชิงนโยบายระดับชาติ</span><span class="en">National Policy Leadership</span></h2>
       <p><span class="th">ประสบการณ์เชื่อมงานวิชาการเข้ากับการกำหนดนโยบาย การกำกับดูแล และงานนิติบัญญัติด้านดิจิทัลและโทรคมนาคม</span><span class="en">Bridging academia with policymaking, regulation, and legislation in digital and telecommunications.</span></p>
     </div>
-    <div class="policy-grid">
+    <div class="policy-grid" data-fold="2">
       <div class="policy reveal">
         <div class="org"><span class="flag"><svg class="ico"><use href="#i-parl"/></svg></span><span><span class="th">สภาผู้แทนราษฎร</span><span class="en">House of Representatives</span></span></div>
         <div class="yr">2563–2566 · 2020–2023</div>
@@ -527,7 +540,7 @@
       <h2><span class="th">โครงการด้านโทรคมนาคมและดิจิทัล</span><span class="en">Telecom &amp; Digital Projects</span></h2>
       <p><span class="th">คัดเฉพาะโครงการบริการวิชาการและวิจัยที่เกี่ยวข้องกับเทคโนโลยีดิจิทัลและการสื่อสาร</span><span class="en">Selected academic-service and research projects in digital technology and communications.</span></p>
     </div>
-    <div class="proj-list">
+    <div class="proj-list" data-fold="4">
       <div class="proj reveal"><div class="dot"><svg class="ico"><use href="#i-fibre"/></svg></div><div><b><span class="th">โครงข่ายใยแก้วนำแสง FTTx</span><span class="en">FTTx Optical Networks</span></b><span><span class="th">บัณฑิตพันธุ์ใหม่ ผู้ชำนาญการโครงข่ายใยแก้วนำแสง · อว.</span><span class="en">New-breed graduate program for fiber-optic specialists · MHESI</span></span></div></div>
       <div class="proj reveal"><div class="dot"><svg class="ico"><use href="#i-ai"/></svg></div><div><b><span class="th">AI จัดการเหตุขัดข้องเครือข่าย</span><span class="en">AI Network Fault Management</span></b><span><span class="th">ต้นแบบระบบจัดการเหตุขัดข้องอุปกรณ์เครือข่ายด้วย AI · มจธ.</span><span class="en">AI-based network-fault management prototype · KMUTT</span></span></div></div>
       <div class="proj reveal"><div class="dot"><svg class="ico"><use href="#i-traffic"/></svg></div><div><b><span class="th">AI ควบคุมสัญญาณไฟจราจร</span><span class="en">AI Traffic-Signal Control</span></b><span><span class="th">ประเมินประสิทธิภาพ AI และระบบประมวลผลภาพ · มจธ. / FirstTech</span><span class="en">AI and computer-vision evaluation for traffic control · KMUTT / FirstTech</span></span></div></div>
@@ -550,7 +563,7 @@
       <p><span class="th">วิสัยทัศน์ของ 6G คือการหลอมรวมโครงข่ายภาคพื้นดิน อากาศยาน และดาวเทียม ให้เป็นเครือข่ายเดียวที่ครอบคลุมทั่วโลก — งานวิจัยด้านการสื่อสารไร้สายและการใช้คลื่นร่วม 5G–ดาวเทียมของภารกิจนี้ คือรากฐานทางเทคนิคที่เชื่อมโดยตรงกับ <strong>Mission 01 · อวกาศบางมด</strong></span><span class="en">The 6G vision fuses terrestrial, aerial, and satellite networks into one globally seamless fabric. This mission's wireless-communications and 5G–satellite coexistence research forms the technical foundation that connects directly to <strong>Mission 01 · Thonburi Space</strong>.</span></p>
 
       <figure class="sagin-fig">
-        <img src="images/dg-sagin-base-v2.jpg" alt="" loading="lazy" width="2000" height="1000">
+        <img src="images/dg-sagin-base-v2.jpg" alt="ภาพตัดต่อ: เมืองยามค่ำ มีเสาสัญญาณภาคพื้นดิน อากาศยาน HAPS โดรน ดาวเทียมขนาดเล็ก และจานสายอากาศ" data-alt-th="ภาพตัดต่อ: เมืองยามค่ำ มีเสาสัญญาณภาคพื้นดิน อากาศยาน HAPS โดรน ดาวเทียมขนาดเล็ก และจานสายอากาศ" data-alt-en="Composite image: a city at dusk with a ground tower, a HAPS aircraft, a drone, a small satellite and a dish antenna" loading="lazy" width="2000" height="1000">
         <svg class="sagin-fx" viewBox="0 0 2000 1000" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
           <defs><filter id="sglow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
           <g fill="none" stroke-width="4" filter="url(#sglow)"><circle class="ring" cx="210" cy="565" r="150" stroke="#42d3e8" style="animation-delay:-0s"/><circle class="ring" cx="210" cy="565" r="150" stroke="#42d3e8" style="animation-delay:-1s"/><circle class="ring" cx="210" cy="565" r="150" stroke="#42d3e8" style="animation-delay:-2s"/><circle class="ring" cx="735" cy="393" r="80" stroke="#f0b445" style="animation-delay:-0s"/><circle class="ring" cx="735" cy="393" r="80" stroke="#f0b445" style="animation-delay:-1s"/></g>
@@ -636,7 +649,7 @@
     <div class="sec-head">
       <h2><span class="th">ข่าวและกิจกรรม</span><span class="en">News &amp; events</span></h2>
     </div>
-    <div class="mnews-grid" id="mnewsGrid"></div>
+    <div class="mnews-grid" id="mnewsGrid" data-fold="1"></div>
   </div>
 </section>
 
@@ -685,6 +698,7 @@
     document.getElementById('bth').classList.toggle('active', l==='th');
     document.getElementById('ben').classList.toggle('active', l==='en');
     document.documentElement.lang = l;
+    document.querySelectorAll('img[data-alt-en]').forEach(function(i){ i.alt=l==='en'?i.dataset.altEn:i.dataset.altTh; });
     try{ localStorage.setItem('ciss-lang', l); }catch(e){}
   }
   if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches){ document.querySelectorAll('svg.hero-fx').forEach(v=>{ try{ v.pauseAnimations(); }catch(e){} }); }
@@ -742,6 +756,23 @@
     fill('latest','mlatestGrid',mine.filter(function(n){ return n.kind==='update'; }));
     fill('news','mnewsGrid',mine.filter(function(n){ return n.kind!=='update'; }));
   }).catch(function(){});
+})();
+</script>
+<script>
+/* Mobile fold: see the .fold-btn rules. The button counts the items itself, so lists filled later (news) stay correct. */
+(function(){
+  document.querySelectorAll('[data-fold]').forEach(function(box){
+    var keep=+box.getAttribute('data-fold'), open=false;
+    var btn=document.createElement('button'); btn.type='button'; btn.className='fold-btn';
+    box.classList.add('folded'); box.after(btn);
+    function label(){
+      var n=box.children.length; btn.hidden=n<=keep; btn.setAttribute('aria-expanded',String(open));
+      var th=open?'แสดงน้อยลง':'ดูทั้งหมด '+n+' รายการ', en=open?'Show fewer':'Show all '+n;
+      btn.innerHTML='<span class="th">'+th+'</span><span class="en">'+en+'</span>';
+    }
+    btn.addEventListener('click',function(){ open=!open; box.classList.toggle('folded',!open); label(); if(!open) box.scrollIntoView({block:'start'}); });
+    new MutationObserver(label).observe(box,{childList:true}); label();
+  });
 })();
 </script>
 </body>

@@ -47,7 +47,7 @@ p{margin:0}
 .gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .inner{max-width:var(--wrap);margin:0 auto;width:100%}
 .read{max-width:var(--read);margin:0 auto;width:100%}
-.mono{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.1em;text-transform:uppercase}
+.mono{font-family:var(--f-mono);font-size:13px;letter-spacing:.1em;text-transform:uppercase}
 
 /* NAV */
 .nav{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:50;background:linear-gradient(rgba(5,17,14,.9),rgba(5,17,14,.7));backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
@@ -56,28 +56,28 @@ p{margin:0}
 .brand svg{width:30px;height:30px;flex:none}
 .brand b{display:block;font-family:var(--f-display);font-weight:600;font-size:1rem;line-height:1.15}
 .brand small{display:block;font-family:var(--f-mono);font-size:.58rem;letter-spacing:.16em;color:var(--signal);max-width:23em;line-height:1.4}
-.chip-btn{flex:none;font-family:var(--f-mono);font-size:.72rem;letter-spacing:.08em;color:var(--ink);border:1px solid rgba(238,242,250,.3);padding:6px 11px;border-radius:6px;text-decoration:none}
+.chip-btn{flex:none;display:inline-flex;align-items:center;min-height:40px;font-family:var(--f-mono);font-size:13px;letter-spacing:.08em;color:var(--ink);border:1px solid rgba(238,242,250,.3);padding:6px 11px;border-radius:6px;text-decoration:none}
 .chip-btn:hover{border-color:var(--signal);color:var(--signal)}
 
 /* MASTHEAD */
 .mast{padding-block:120px 0}
-.crumb{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.08em;color:var(--dim);text-decoration:none}
+.crumb{font-family:var(--f-mono);font-size:13px;letter-spacing:.08em;color:var(--dim);text-decoration:none}
 .crumb:hover{color:var(--signal)}
 .mast .eyebrow{display:block;color:var(--signal);margin-top:26px}
 .mast h1{font-size:clamp(1.9rem,4.6vw,3.2rem);margin-top:12px}
-.mast h1 em{font-style:normal;color:var(--signal)}
+.mast h1 em{font-style:normal;color:inherit}
 .mast .sub{text-wrap:balance;margin-top:14px;font-size:1.18rem;color:#d5e6de}
-.mast .by{margin-top:20px;padding-top:16px;border-top:1px solid var(--line);font-family:var(--f-mono);font-size:.78rem;letter-spacing:.03em;color:var(--dim);line-height:1.7}
+.mast .by{margin-top:20px;padding-top:16px;border-top:1px solid var(--line);font-family:var(--f-mono);font-size:13px;letter-spacing:.03em;color:var(--dim);line-height:1.7}
 .mast figure{margin:36px auto 0;max-width:var(--wrap)}
 .mast figure{max-width:880px}
 .solo{margin:28px 0 0}
 .solo img{display:block;width:100%;height:auto;border-radius:8px}
-.body .read>p.duocap{margin-top:8px;font-family:var(--f-mono);font-size:.7rem;letter-spacing:.03em;color:var(--paper-dim);line-height:1.5}
+.body .read>p.duocap{margin-top:8px;font-family:var(--f-mono);font-size:13px;letter-spacing:.03em;color:var(--paper-dim);line-height:1.5}
 .mast figure img{display:block;width:100%;height:auto;border-radius:12px 12px 0 0;}
 
 /* BODY (light) */
 .body{background:var(--paper);color:var(--paper-ink);padding-block:22px 80px}
-.body .cap{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.03em;color:var(--paper-dim);line-height:1.5;max-width:880px;margin:0 auto 44px}
+.body .cap{font-family:var(--f-mono);font-size:13px;letter-spacing:.03em;color:var(--paper-dim);line-height:1.5;max-width:880px;margin:0 auto 44px}
 .body .lede{font-family:var(--f-display);font-weight:500;font-size:clamp(1.2rem,2.2vw,1.42rem);line-height:1.6;padding-left:18px;border-left:3px solid #12805a}
 .body h2{font-size:clamp(1.4rem,2.6vw,1.75rem);margin-top:48px}
 .body .read>p{margin-top:18px}
@@ -94,14 +94,14 @@ p{margin:0}
 .sources ol{margin:18px 0 0;padding-left:1.4em;display:grid;gap:8px;color:var(--dim);font-size:.92rem;line-height:1.55}
 .sources a{color:var(--ink);text-decoration:underline;text-decoration-color:rgba(238,242,250,.3);text-underline-offset:3px;overflow-wrap:anywhere}
 .sources a:hover{color:var(--signal)}
-.back{display:inline-flex;margin-top:30px;font-family:var(--f-display);font-weight:500;text-decoration:none;border-bottom:1px solid var(--signal);padding-bottom:3px}
+.back{display:inline-flex;align-items:center;min-height:44px;margin-top:30px;font-family:var(--f-display);font-weight:500;text-decoration:none;border-bottom:1px solid var(--signal);padding-bottom:3px}
 .back:hover{color:var(--signal)}
 
 footer{background:var(--navy);border-top:1px solid var(--line);padding-block:36px 44px}
 footer .inner{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px}
-footer small{display:block;color:var(--dim);font-size:.76rem;margin-top:8px;line-height:1.6}
+footer small{display:block;color:var(--dim);font-size:13px;margin-top:8px;line-height:1.6}
 footer .missions{display:flex;flex-wrap:wrap;gap:8px 20px;align-content:start;font-family:var(--f-display);font-size:.92rem}
-footer .missions a{text-decoration:none;color:var(--dim)}
+footer .missions a{display:inline-flex;align-items:center;min-height:40px;text-decoration:none;color:var(--dim)}
 footer .missions a:hover{color:var(--signal)}
 
 @media (max-width:700px){
@@ -111,6 +111,8 @@ footer .missions a:hover{color:var(--signal)}
   .pts li{grid-template-columns:1fr;padding:18px}
   .pts li::before{grid-row:auto;padding-top:0}
 }
+/* Thai labels: IBM Plex Mono has no Thai glyphs, so they use the body face without tracking */
+:is(.mono,.chip-btn,.crumb,.mast .by,.body .cap,.body .read>p.duocap){font-family:var(--f-body);letter-spacing:0}
 </style>
 </head>
 <body>
