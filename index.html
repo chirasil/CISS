@@ -114,7 +114,8 @@
   .hero h1 .m-br{display:none}
   html[lang="th"] .hero h1 .m-br{display:inline}
   @media (max-width:479px){html[lang="th"] .hero h1{font-size:clamp(24px,8vw,30px)} .hero h1 .m-br{display:inline}}
-  html[lang="en"] .hero h1{line-height:1.18;letter-spacing:-.01em;font-size:clamp(22px,2.55vw,31px)}
+  html[lang="en"] .hero h1{line-height:1.18;letter-spacing:-.01em;font-size:clamp(28px,3.3vw,42px)}
+  html[lang="en"] .hero h1 .m-br{display:inline}
   @media (max-width:920px){html[lang="en"] .hero h1{font-size:clamp(20px,4.35vw,34px)}}
   @media (max-width:479px){html[lang="en"] .hero h1{font-size:clamp(20px,6.4vw,27px)}}
   .hero .sub-th{font-family:var(--f-mono);font-size:clamp(13px,1.5vw,13.5px);color:var(--leaf);font-weight:500;letter-spacing:.08em;margin-bottom:20px;text-transform:uppercase;line-height:1.7}
@@ -364,8 +365,8 @@
   .panel-lock{background:var(--panel);border:1px solid var(--line2);color:var(--leaf);font-family:var(--f-mono);font-size:11px;font-weight:600;padding:7px 12px;border-radius:4px;cursor:pointer}
   .panel-mask{position:fixed;inset:0;z-index:310;background:rgba(2,7,6,.62);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:.3s}
   .panel-mask.open{opacity:1;pointer-events:auto}
-  .panel{position:fixed;top:0;right:0;bottom:0;z-index:320;width:390px;max-width:92vw;background:var(--deep2);border-left:1px solid var(--line2);transform:translateX(102%);transition:transform .35s cubic-bezier(.2,.8,.2,1);overflow-y:auto;box-shadow:-20px 0 60px rgba(0,0,0,.5)}
-  .panel.open{transform:none}
+  .panel{visibility:hidden;position:fixed;top:0;right:0;bottom:0;z-index:320;width:390px;max-width:92vw;background:var(--deep2);border-left:1px solid var(--line2);transform:translateX(102%);transition:transform .35s cubic-bezier(.2,.8,.2,1),visibility 0s .35s;overflow-y:auto;box-shadow:-20px 0 60px rgba(0,0,0,.5)}
+  .panel.open{transform:none;visibility:visible;transition:transform .35s cubic-bezier(.2,.8,.2,1),visibility 0s}   /* hidden while closed so Tab never lands on off-screen admin controls */
   .panel-head{display:flex;align-items:center;justify-content:space-between;padding:22px 22px 16px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--deep2);z-index:2}
   .panel-head h3{font-family:var(--f-head);font-size:17px;font-weight:700;color:#fff}
   .panel-close{background:var(--panel);border:1px solid var(--line2);color:#fff;width:34px;height:34px;border-radius:4px;cursor:pointer;font-size:18px;line-height:1}
