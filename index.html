@@ -302,6 +302,7 @@
   .photo-upload{position:absolute;left:0;right:0;bottom:0;z-index:3;display:flex;align-items:center;justify-content:center;gap:7px;padding:10px;background:rgba(5,17,14,.78);color:var(--soft);font-size:12px;font-weight:600;cursor:pointer;opacity:0;transition:.25s;backdrop-filter:blur(4px)}
   .dir-photo:hover .photo-upload{opacity:1}
   .photo-upload svg{width:15px;height:15px}
+  body:not(.is-admin) .photo-upload{display:none}   /* the change-photo bar is an admin control */
   .dir-aside h3{font-family:var(--f-head);font-size:23px;color:#fff;margin-bottom:6px;line-height:1.3;font-weight:600}
   .dir-role{color:var(--leaf);font-weight:500;font-size:13.5px;margin-bottom:18px;line-height:1.6}
   .dir-edu{font-size:13px;color:var(--muted);line-height:1.85;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0}
@@ -1186,6 +1187,7 @@
   }
   function setAdmin(v){
     isAdmin=v;
+    document.body.classList.toggle('is-admin',!!v);
     gearBtn.classList.toggle('locked',!v);
     gearBtn.title=v?'แก้ไขรูปภาพ ข่าว และลิงก์':'เข้าสู่โหมดแก้ไข (ผู้ดูแล)';
     const lb=document.getElementById('lockBtn'); if(lb) lb.style.display=v?'':'none';
