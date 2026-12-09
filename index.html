@@ -176,6 +176,13 @@
   .n-vid small{display:block;margin-top:6px;font-family:var(--f-mono);font-size:13px;letter-spacing:.03em;opacity:.7}
   .n-img img{width:100%;height:100%;object-fit:cover}
   .n-card:first-child .n-img{max-width:560px}
+  @media(min-width:960px){
+    /* featured card: picture on the left, text beside it, so the right half is not left empty */
+    .n-card:first-child:has(> .n-img){display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);column-gap:40px;align-content:center;justify-items:start}
+    .n-card:first-child:has(> .n-img) > *{grid-column:2}
+    .n-card:first-child:has(> .n-img) > .n-img{grid-column:1;grid-row:1/span 9;align-self:center;width:100%;margin:0}
+    .n-card:first-child:has(> .n-img) > .n-tag{margin-bottom:8px}
+  }
   .n-img:has(+.n-ai){margin-bottom:6px}
   .n-ai{display:block;margin:0 0 16px;font-family:var(--f-mono);font-size:13px;letter-spacing:.03em;opacity:.7}
   .n-more{font-family:var(--f-mono);display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:4px;font-size:13px;font-weight:600;letter-spacing:.04em;color:var(--leaf-ink);transition:.2s}
@@ -358,6 +365,7 @@
 
   /* ---------- admin: gear / lock / settings panel ---------- */
   .gear{position:fixed;right:22px;bottom:22px;z-index:300;width:50px;height:50px;border-radius:6px 18px 6px 18px;border:1px solid var(--line2);background:linear-gradient(135deg,var(--leaf-d),#0b4f5c);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 12px 30px rgba(0,0,0,.5);transition:.3s}
+  .gear[hidden]{display:none}
   .gear.locked{background:linear-gradient(135deg,#2c3d38,#1b2925)}
   .gear:hover{transform:rotate(45deg) scale(1.06)}
   .gear svg{width:24px;height:24px}
@@ -1028,6 +1036,7 @@
 
   function setLang(lang){
     document.documentElement.lang = lang==='en'?'en':'th';
+    document.title = lang==='en'?'CISS Hub — Communications and Integrated Services Study Center, KMUTT':'CISS Hub — ศูนย์การศึกษาด้านการสื่อสารและการบริการครบวงจร มจธ.';
     document.querySelectorAll('[data-en]').forEach(el=>{
       const v = lang==='en'?el.dataset.en:el.dataset.th;
       if(v!==undefined) el.innerHTML=v;
@@ -1200,6 +1209,8 @@
     isAdmin=v;
     document.body.classList.toggle('is-admin',!!v);
     gearBtn.classList.toggle('locked',!v);
+    /* visitors never see the gear: it shows in edit mode, or when the page is opened with ?admin */
+    gearBtn.hidden=!(v||/(^|[?&])admin(=|&|$)/.test(location.search.slice(1))||location.hash==='#admin');
     gearBtn.title=v?'แก้ไขรูปภาพ ข่าว และลิงก์':'เข้าสู่โหมดแก้ไข (ผู้ดูแล)';
     const lb=document.getElementById('lockBtn'); if(lb) lb.style.display=v?'':'none';
   }
