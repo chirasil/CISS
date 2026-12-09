@@ -1138,8 +1138,14 @@
       const im=document.querySelector(slot.selector); if(!im) return;
       const next=pick(cur), probe=new Image();
       probe.onload=()=>{
-        cur=next; im.classList.remove('in');
-        setTimeout(()=>{ im.src=next; im.style.display='block'; requestAnimationFrame(()=>im.classList.add('in')); },900);
+        // keep the outgoing photo painted on the frame, so the new one fades in over it
+        // instead of over the frame's accent colour
+        const box=im.parentElement;
+        box.style.background='url("'+cur+'") center/cover no-repeat';
+        cur=next;
+        im.style.transition='none'; im.classList.remove('in'); void im.offsetWidth;
+        im.src=next; im.style.display='block'; im.style.transition='';
+        requestAnimationFrame(()=>im.classList.add('in'));
       };
       probe.src=next;
     },8000);
