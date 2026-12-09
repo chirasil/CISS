@@ -60,9 +60,7 @@
   .progress{position:fixed;top:0;left:0;height:3px;z-index:200;width:0;background:linear-gradient(90deg,var(--leaf),var(--cyan) 60%,var(--steel));transition:width .1s linear}
 
   /* เนื้อหาแสดงตั้งแต่โหลดหน้า — reveal ขยับตำแหน่งเท่านั้น ไม่ซ่อนข้อความ */
-  .reveal{transform:translateY(18px);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
-  .reveal.in{transform:none}
-  .reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}
+  /* .reveal is kept as a hook only: nothing moves on scroll */
 
   /* seam: แถบสองโทน (เขียว | เหล็ก) = dual-use motif */
   .seam{height:3px;background:linear-gradient(90deg,var(--leaf) 0 50%,var(--steel) 50% 100%);position:relative}
@@ -70,7 +68,7 @@
 
   /* ---------- section header: หัวเรื่องซ้าย คำอธิบายขวา ---------- */
   .sec-head{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:6px 56px;align-items:end;margin-bottom:52px}
-  .eyebrow{grid-column:1/-1;display:inline-flex;align-items:center;gap:10px;font-family:var(--f-mono);color:var(--leaf);font-weight:600;font-size:13px;letter-spacing:.22em;text-transform:uppercase;margin-bottom:8px}
+  .eyebrow{grid-column:1/-1;display:inline-flex;align-items:center;gap:10px;font-family:var(--f-mono);color:var(--leaf);font-weight:600;font-size:13px;letter-spacing:.02em;margin-bottom:8px}
   .eyebrow::before{content:"";width:9px;height:9px;transform:rotate(45deg);border:1.5px solid currentColor;border-right-color:var(--steel);border-bottom-color:var(--steel)}
   .sec-head h2{font-family:var(--f-head);font-size:clamp(26px,3.8vw,44px);font-weight:600;line-height:1.22;letter-spacing:0}
   .sec-head p{color:var(--muted);font-size:16px;max-width:520px;padding-bottom:6px}
@@ -79,7 +77,7 @@
   header{position:sticky;top:0;z-index:100;background:rgba(5,17,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
   .nav{display:flex;align-items:center;justify-content:space-between;height:68px}
   .brand{display:flex;align-items:center;gap:12px;font-family:var(--f-head);font-weight:700;color:#fff;letter-spacing:.06em;line-height:1.25}
-  .logo-box{width:42px;height:42px;border-radius:6px 16px 6px 16px;background:linear-gradient(135deg,var(--leaf-d),#0b4f5c);display:grid;place-items:center;border:1px solid var(--line2)}
+  .logo-box{width:42px;height:42px;border-radius:6px 18px 6px 18px;background:linear-gradient(135deg,var(--leaf-d),#0b4f5c);display:grid;place-items:center;border:1px solid var(--line2)}
   .logo-box svg{width:31px;height:31px}
   .brand small{display:block;font-family:var(--f-mono);font-weight:500;font-size:10px;color:var(--muted);letter-spacing:.18em;text-transform:uppercase}
   .nav-right{display:flex;align-items:center;gap:14px}
@@ -105,8 +103,8 @@
   .hero-scrim{position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,rgba(5,17,14,.78) 0%,rgba(5,17,14,.5) 42%,rgba(5,17,14,.12) 75%),linear-gradient(180deg,rgba(5,17,14,.5) 0%,transparent 22%,transparent 70%,rgba(5,17,14,.72) 100%)}
   .hero-inner{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(32px,6vw,88px);align-items:center}
   .hero-copy{padding:18px 0 14px}
-  .hero-logo{width:52px;height:52px;border-radius:6px 20px 6px 20px;margin:0 0 22px;background:linear-gradient(135deg,var(--leaf-d),#0b4f5c);display:grid;place-items:center;border:1px solid var(--line2);position:relative}
-  .hero-logo::after{content:"";position:absolute;inset:-7px;border-radius:10px 26px 10px 26px;border:1px dashed var(--line2)}
+  .hero-logo{width:52px;height:52px;border-radius:6px 18px 6px 18px;margin:0 0 22px;background:linear-gradient(135deg,var(--leaf-d),#0b4f5c);display:grid;place-items:center;border:1px solid var(--line2);position:relative}
+  .hero-logo::after{content:"";position:absolute;inset:-7px;border-radius:9px 22px 9px 22px;border:1px dashed var(--line2)}
   .hero-logo svg{width:38px;height:38px}
   .hero-eyebrow{font-family:var(--f-head);font-size:clamp(15px,1.7vw,19px);font-weight:600;letter-spacing:.04em;color:#fff;margin-bottom:14px}
   .hero h1{font-family:var(--f-head);font-size:clamp(27px,3.7vw,48px);font-weight:600;letter-spacing:0;line-height:1.28;margin-bottom:18px;color:#fff;text-wrap:balance}
@@ -118,7 +116,7 @@
   html[lang="en"] .hero h1 .m-br{display:inline}
   @media (max-width:920px){html[lang="en"] .hero h1{font-size:clamp(20px,4.35vw,34px)}}
   @media (max-width:479px){html[lang="en"] .hero h1{font-size:clamp(20px,6.4vw,27px)}}
-  .hero .sub-th{font-family:var(--f-mono);font-size:clamp(13px,1.5vw,13.5px);color:var(--leaf);font-weight:500;letter-spacing:.08em;margin-bottom:20px;text-transform:uppercase;line-height:1.7}
+  .hero .sub-th{font-family:var(--f-mono);font-size:clamp(13px,1.5vw,13.5px);color:var(--leaf);font-weight:500;letter-spacing:.02em;margin-bottom:20px;line-height:1.7}
   .hero p.lead{font-size:clamp(16px,1.7vw,18.5px);color:var(--soft);max-width:600px;margin:0 0 28px;line-height:1.75}
   /* the three missions are the hub's main routes, so they are buttons, each in its mission colour */
   .hero-pills{display:flex;flex-wrap:wrap;gap:12px}
@@ -129,22 +127,22 @@
   .hpill:focus-visible{outline:2px solid #fff;outline-offset:3px}
   .hpill.s{--c:#7a9cff}.hpill.q{--c:var(--amber)}.hpill.d{--c:var(--leaf)}
 
-  .hero-visual{position:relative;justify-self:end;width:100%;max-width:400px;aspect-ratio:4/5;border-radius:999px 999px 10px 10px;overflow:hidden;border:1px solid var(--line2);background:linear-gradient(180deg,#040b12 0%,#0a2a2b 62%,#0f3a26 100%);isolation:isolate}
+  .hero-visual{position:relative;justify-self:end;width:100%;max-width:400px;aspect-ratio:4/5;border-radius:999px 999px 8px 8px;overflow:hidden;border:1px solid var(--line2);background:linear-gradient(180deg,#040b12 0%,#0a2a2b 62%,#0f3a26 100%);isolation:isolate}
   .hero-photo{position:absolute;inset:0;z-index:0;background-size:cover;background-position:center;opacity:0;transform:scale(1.02);transition:opacity 1.6s ease;will-change:transform}
-  .hero-photo.in{opacity:1;animation:kenburns 32s ease-in-out infinite alternate}
+  .hero-photo.in{opacity:1}
   .hero-video{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.6s ease;pointer-events:none}
   .hero-video.in{opacity:.9}
   .hero-overlay{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(4,11,18,.18) 0%,transparent 30%,transparent 78%,rgba(5,17,14,.5) 100%)}
   .hero-bg{position:absolute;inset:0;z-index:2}
   .hero-bg svg{width:100%;height:100%}
-  .hero-bg .stars{animation:twinkle 5.5s ease-in-out infinite}
+  .hero-bg .stars{}
   .hero-bg .beam{stroke-dasharray:5 7;animation:dash 2.4s linear infinite}
   .hero-bg .ping{transform-box:fill-box;transform-origin:center;animation:ping 2.6s ease-out infinite}
   .hero-bg .rotor{transform-box:fill-box;transform-origin:center;animation:spin 9s linear infinite}
 
   /* ---------- stats: แถบตัวเลขติดขอบล่าง hero ---------- */
   .stats{position:relative;z-index:2;margin-top:32px;border-top:1px solid var(--line)}
-  .stats-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+  .stats-grid{display:grid;grid-template-columns:repeat(3,1fr)}
   .stat{padding:26px 24px 30px 0;position:relative}
   .stat+.stat{padding-left:24px;border-left:1px solid var(--line)}
   .stat b{font-family:var(--f-mono);display:block;font-size:clamp(24px,3.2vw,38px);font-weight:500;color:#fff;line-height:1;margin-bottom:10px;letter-spacing:-.02em}
@@ -159,7 +157,7 @@
   .news .sec-head p,.articles .sec-head p{color:var(--ink2)}
 
   .news-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
-  .n-card{position:relative;background:#fff;border:1px solid var(--rule);border-top:3px solid var(--leaf-d);border-radius:4px;padding:24px 26px 26px;transition:.3s;overflow:hidden;animation:fadeUp .6s ease both}
+  .n-card{position:relative;background:#fff;border:1px solid var(--rule);border-top:3px solid var(--leaf-d);border-radius:4px;padding:24px 26px 26px;transition:.3s;overflow:hidden}
   .n-card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(12,31,25,.12)}
   /* ข่าวแรก = ข่าวนำ เต็มแถว ตัวใหญ่กว่า */
   .n-card:first-child{grid-column:1/-1;padding:34px 38px 36px;border-top-color:var(--ink);background:var(--ink);color:#fff;border-color:var(--ink)}
@@ -168,13 +166,13 @@
   .n-card:first-child .n-tag{background:var(--leaf);color:#04130e;border-color:var(--leaf)}
   .n-card:first-child .n-date{color:var(--leaf)}
   .n-card:first-child .n-more{color:var(--leaf)}
-  .n-tag{font-family:var(--f-mono);display:inline-block;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:3px 10px;border-radius:3px;background:#e3f4ea;color:var(--leaf-ink);border:1px solid #bfe3cf;margin:0 10px 12px 0}
+  .n-tag{font-family:var(--f-mono);display:inline-block;font-size:13px;font-weight:600;letter-spacing:.02em;padding:3px 10px;border-radius:4px;background:#e3f4ea;color:var(--leaf-ink);border:1px solid #bfe3cf;margin:0 10px 12px 0}
   .n-date{font-family:var(--f-mono);display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;letter-spacing:.04em;color:var(--ink2);margin-bottom:12px}
   .n-card h3{font-family:var(--f-head);font-size:17.5px;font-weight:600;color:var(--ink);line-height:1.4;margin-bottom:8px}
   .n-card p{font-size:14px;color:var(--ink2);line-height:1.7}
-  .n-img{margin:0 0 16px;border-radius:3px;overflow:hidden;aspect-ratio:16/9;background:var(--paper2)}
+  .n-img{margin:0 0 16px;border-radius:4px;overflow:hidden;aspect-ratio:16/9;background:var(--paper2)}
   .n-vid{margin:0 0 16px;max-width:560px}
-  .n-vid video{display:block;width:100%;aspect-ratio:16/9;border-radius:3px;background:#000}
+  .n-vid video{display:block;width:100%;aspect-ratio:16/9;border-radius:4px;background:#000}
   .n-vid small{display:block;margin-top:6px;font-family:var(--f-mono);font-size:13px;letter-spacing:.03em;opacity:.7}
   .n-img img{width:100%;height:100%;object-fit:cover}
   .n-card:first-child .n-img{max-width:560px}
@@ -183,7 +181,7 @@
   .n-more{font-family:var(--f-mono);display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:4px;font-size:13px;font-weight:600;letter-spacing:.04em;color:var(--leaf-ink);transition:.2s}
   .n-more:hover{gap:10px}
   .n-ms{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
-  .n-ms span{font-family:var(--f-mono);font-size:13px;letter-spacing:.04em;padding:2px 8px;border-radius:3px;border:1px solid currentColor;opacity:.75}
+  .n-ms span{font-family:var(--f-mono);font-size:13px;letter-spacing:.04em;padding:2px 8px;border-radius:4px;border:1px solid currentColor;opacity:.75}
   .news-grid.short .n-card:nth-child(n+5){display:none}
   .news-all{display:block;margin:28px auto 0;padding:12px 22px;min-height:44px;font:600 15px var(--f-body);color:var(--ink);background:transparent;border:1px solid var(--ink);border-radius:4px;cursor:pointer}
   .news-all:hover{background:var(--ink);color:var(--paper)}
@@ -210,8 +208,8 @@
   .m-card{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(48px,8vw,128px);align-items:center}
   .m-card::before{content:"";position:absolute;left:50%;top:50%;width:13px;height:13px;transform:translate(-50%,-50%) rotate(45deg);background:var(--deep);border:2px solid var(--a2);z-index:2}
   .m-card:nth-child(even) .m-media{order:2}
-  .m-media{position:relative;aspect-ratio:5/4;overflow:hidden;border-radius:6px 120px 6px 6px;background:linear-gradient(135deg,var(--a1),var(--a2));border:1px solid var(--line2)}
-  .m-card:nth-child(even) .m-media{border-radius:120px 6px 6px 6px}
+  .m-media{position:relative;aspect-ratio:5/4;overflow:hidden;border-radius:6px;background:linear-gradient(135deg,var(--a1),var(--a2));border:1px solid var(--line2)}
+  .m-card:nth-child(even) .m-media{border-radius:6px}
   .m-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease,transform .6s ease}
   .m-media img.in{opacity:1}
   .m-card:hover .m-media img{transform:scale(1.05)}
@@ -219,14 +217,14 @@
   .m-card:hover .m-vid.ready{opacity:1}
   .m-media::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(to top,rgba(5,17,14,.6) 0%,transparent 45%);pointer-events:none}
   .m-body{position:relative}
-  .m-ico{width:54px;height:54px;border-radius:6px 20px 6px 20px;background:linear-gradient(135deg,var(--a1),var(--a2));display:grid;place-items:center;margin:0 0 22px}
+  .m-ico{width:54px;height:54px;border-radius:6px 18px 6px 18px;background:linear-gradient(135deg,var(--a1),var(--a2));display:grid;place-items:center;margin:0 0 22px}
   .m-ico svg{width:32px;height:32px}
   .m-tag{font-family:var(--f-mono);font-size:13px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--a2);margin-bottom:10px}
   .m-card h3{font-family:var(--f-head);font-size:clamp(24px,3vw,36px);font-weight:600;margin-bottom:8px;line-height:1.2;color:#fff}
   .m-card .h-th{font-size:15.5px;color:var(--soft);font-weight:500;margin-bottom:18px}
   .m-card p{color:var(--muted);font-size:15.5px;margin-bottom:22px;max-width:500px}
-.hm{border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:14px 16px;background:rgba(7,11,22,.55);max-width:500px;margin:0 0 24px}
-.hm-h{font-family:var(--f-mono);font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--a2);margin-bottom:10px}
+.hm{border:1px solid rgba(255,255,255,.16);border-radius:6px;padding:14px 16px;background:rgba(7,11,22,.55);max-width:500px;margin:0 0 24px}
+.hm-h{font-family:var(--f-mono);font-size:13px;letter-spacing:.02em;color:var(--a2);margin-bottom:10px}
 .hm-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 18px}
 .hm-g small{display:block;font-size:13px;line-height:1.4;color:var(--soft)}
 .hm-g b{display:block;font-family:var(--f-mono);font-size:13.5px;font-weight:500;line-height:1.5;color:#fff;font-variant-numeric:tabular-nums}
@@ -242,7 +240,7 @@
   .m-list{list-style:none;display:grid;margin-bottom:30px;border-top:1px solid var(--line);max-width:500px}
   .m-list li{display:flex;gap:12px;align-items:flex-start;font-size:14.5px;color:var(--soft);padding:11px 0;border-bottom:1px solid var(--line)}
   .m-list .dot{width:7px;height:7px;transform:rotate(45deg);background:var(--a2);margin-top:9px;flex-shrink:0}
-  .m-btn{font-family:var(--f-head);display:inline-flex;align-items:center;gap:10px;padding:13px 24px;border-radius:4px;font-weight:600;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:#04130e;background:linear-gradient(135deg,var(--a1),var(--a2));transition:.25s;cursor:pointer}
+  .m-btn{font-family:var(--f-head);display:inline-flex;align-items:center;gap:10px;padding:13px 24px;border-radius:4px;font-weight:600;font-size:14px;letter-spacing:.02em;color:#04130e;background:linear-gradient(135deg,var(--a1),var(--a2));transition:.25s;cursor:pointer}
   .m-btn:hover{transform:translateY(-2px);box-shadow:0 12px 28px var(--glow)}
   .m-btn .arr{transition:.25s}.m-btn:hover .arr{transform:translateX(4px)}
 
@@ -261,7 +259,7 @@
   .art-card:hover .art-thumb img{transform:scale(1.06)}
   .art-body{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
   .art-ai{display:block;margin:-6px 0 12px;font-family:var(--f-mono);font-size:13px;letter-spacing:.03em;color:var(--ink2);opacity:.8}
-  .art-tag{font-family:var(--f-mono);align-self:flex-start;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:3px 10px;border-radius:3px;margin-bottom:12px;border:1px solid}
+  .art-tag{font-family:var(--f-mono);align-self:flex-start;font-size:13px;font-weight:600;letter-spacing:.02em;padding:3px 10px;border-radius:4px;margin-bottom:12px;border:1px solid}
   .art-tag.space{color:#2c4bc4;border-color:#c3cff7;background:#edf1fe}
   .art-tag.pq{color:#8a5a00;border-color:#efd9a4;background:#fdf5df}
   .art-tag.digital{color:var(--leaf-ink);border-color:#bfe3cf;background:#e3f4ea}
@@ -271,6 +269,20 @@
   .art-card:hover .art-more{gap:10px}
   .art-nav{position:absolute;top:calc(50% - 21px);width:42px;height:42px;border-radius:4px;border:1px solid var(--ink);background:var(--ink);color:#fff;font-size:22px;line-height:1;cursor:pointer;display:grid;place-items:center;z-index:5;transition:.25s}
   .art-nav:hover{background:var(--leaf-d);border-color:var(--leaf-d)}
+  /* few articles: fill the row, no carousel controls */
+  .art-wrap.still .art-nav,.art-wrap.still+.art-dots{display:none}
+  .art-viewport[data-n="2"] .art-card{flex-basis:calc((100% - 20px)/2)}
+  .art-viewport[data-n="1"] .art-card{flex-basis:100%;flex-direction:row;align-items:stretch}
+  .art-viewport[data-n="1"] .art-thumb{flex:0 0 46%;aspect-ratio:auto;min-height:300px}
+  .art-viewport[data-n="1"] .art-body{padding:34px 38px;justify-content:center}
+  .art-viewport[data-n="1"] .art-card h3{font-size:clamp(20px,2.1vw,26px);line-height:1.35;margin-bottom:14px}
+  .art-viewport[data-n="1"] .art-card p{font-size:16px;flex:0 1 auto;margin-bottom:22px;max-width:56ch}
+  @media(max-width:760px){
+    .art-viewport[data-n] .art-card{flex-basis:100%;flex-direction:column}
+    .art-viewport[data-n="1"] .art-thumb{flex:none;aspect-ratio:16/9;min-height:0}
+    .art-viewport[data-n="1"] .art-body{padding:20px 22px 22px}
+    .art-viewport[data-n="2"]{flex-direction:column}
+  }
   .art-nav.prev{left:-14px}
   .art-nav.next{right:-14px}
   .art-dots{display:flex;gap:20px;justify-content:center;margin-top:20px}
@@ -293,9 +305,9 @@
   .dir-aside h3{font-family:var(--f-head);font-size:23px;color:#fff;margin-bottom:6px;line-height:1.3;font-weight:600}
   .dir-role{color:var(--leaf);font-weight:500;font-size:13.5px;margin-bottom:18px;line-height:1.6}
   .dir-edu{font-size:13px;color:var(--muted);line-height:1.85;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0}
-  .dir-edu b{color:var(--soft);font-weight:600;font-family:var(--f-mono);font-size:13px;letter-spacing:.16em;text-transform:uppercase}
+  .dir-edu b{color:var(--soft);font-weight:600;font-family:var(--f-mono);font-size:13px;letter-spacing:.02em}
   .dir-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-  .dir-chip{font-family:var(--f-mono);font-size:13px;font-weight:500;letter-spacing:.04em;padding:5px 10px;border-radius:3px;border:1px solid var(--line2);color:var(--soft)}
+  .dir-chip{font-family:var(--f-mono);font-size:13px;font-weight:500;letter-spacing:.04em;padding:5px 10px;border-radius:4px;border:1px solid var(--line2);color:var(--soft)}
   .dir-main .bio{color:var(--soft);font-size:clamp(16px,1.6vw,18.5px);line-height:1.8;margin-bottom:34px}
   .dir-stats{display:grid;grid-template-columns:repeat(4,1fr);margin-bottom:38px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
   .dir-stat{padding:20px 16px 20px 0}
@@ -304,7 +316,7 @@
   .dir-stat>span{font-size:13px;color:var(--muted)}
   .dir-groups{display:grid;grid-template-columns:1fr 1fr;gap:34px 44px}
   .dir-group h4{font-family:var(--f-head);font-size:15.5px;color:#fff;margin-bottom:6px;display:flex;align-items:center;gap:11px;font-weight:600;padding-bottom:12px;border-bottom:1px solid var(--line2)}
-  .dir-group h4 .gi{width:30px;height:30px;border-radius:4px 12px 4px 12px;display:grid;place-items:center;font-size:14px;flex-shrink:0}
+  .dir-group h4 .gi{width:30px;height:30px;border-radius:6px 18px 6px 18px;display:grid;place-items:center;font-size:14px;flex-shrink:0}
   .dir-group ul{list-style:none;display:grid}
   .dir-group li{display:flex;gap:11px;font-size:13.5px;color:var(--soft);align-items:flex-start;line-height:1.6;padding:10px 0;border-bottom:1px solid var(--line)}
   .dir-group li::before{content:"";width:6px;height:6px;transform:rotate(45deg);background:var(--leaf);margin-top:8px;flex-shrink:0}
@@ -315,7 +327,7 @@
   .partners .eyebrow{color:var(--leaf-ink)}
   .partners .sec-head p{color:var(--ink2)}
   .pt-grid{list-style:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
-  .pt{position:relative;min-height:96px;background:#fff;border:1px solid var(--rule);border-radius:10px;display:grid;place-items:center;padding:12px 14px;text-align:center}
+  .pt{position:relative;min-height:96px;background:#fff;border:1px solid var(--rule);border-radius:6px;display:grid;place-items:center;padding:12px 14px;text-align:center}
   .pt span{font-family:var(--f-head);font-weight:600;font-size:14px;line-height:1.35;color:var(--ink2);overflow-wrap:anywhere}
   .pt img{display:block;max-width:100%;max-height:64px;object-fit:contain}
   .pt span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -374,11 +386,11 @@
   .panel-sec-title{font-family:var(--f-mono);font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--leaf);margin:22px 0 12px;padding-top:14px;border-top:1px solid var(--line)}
   .panel-sec-title:first-child{border-top:none;padding-top:0;margin-top:4px}
   .slot{display:flex;gap:12px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:11px;margin-bottom:11px}
-  .slot-thumb{width:58px;height:58px;border-radius:3px;flex-shrink:0;background-size:cover;background-position:center;background-color:#123229;border:1px solid var(--line)}
+  .slot-thumb{width:58px;height:58px;border-radius:4px;flex-shrink:0;background-size:cover;background-position:center;background-color:#123229;border:1px solid var(--line)}
   .slot-info{flex:1;min-width:0}
   .slot-info b{display:block;font-size:13px;color:#fff;font-weight:600;margin-bottom:6px}
   .slot-actions{display:flex;gap:7px}
-  .slot-actions button{font-family:var(--f-head);font-size:11.5px;font-weight:600;padding:6px 11px;border-radius:3px;cursor:pointer;border:1px solid var(--line2);transition:.2s}
+  .slot-actions button{font-family:var(--f-head);font-size:11.5px;font-weight:600;padding:6px 11px;border-radius:4px;cursor:pointer;border:1px solid var(--line2);transition:.2s}
   .btn-up{background:var(--leaf);color:#04130e;border:none!important}
   .btn-up:hover{filter:brightness(1.1)}
   .btn-rs{background:transparent;color:var(--muted)}
@@ -396,7 +408,7 @@
   .news-li-info{flex:1;min-width:0}
   .news-li-info b{display:block;font-size:12.5px;color:#fff;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .news-li-info span{font-family:var(--f-mono);font-size:10.5px;color:var(--muted)}
-  .news-del{flex-shrink:0;background:transparent;border:1px solid var(--line2);color:#ff9a9a;border-radius:3px;font-size:11.5px;font-weight:600;padding:6px 11px;cursor:pointer}
+  .news-del{flex-shrink:0;background:transparent;border:1px solid var(--line2);color:#ff9a9a;border-radius:4px;font-size:11.5px;font-weight:600;padding:6px 11px;cursor:pointer}
   .news-del:hover{border-color:#ff9a9a}
   .panel-note{font-size:11.5px;color:var(--muted);line-height:1.6;margin-top:16px;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:11px 13px}
   .toast{position:fixed;bottom:88px;right:22px;z-index:340;background:#0d2d20;border:1px solid var(--leaf-d);color:#bff2cf;padding:11px 18px;border-radius:4px;font-family:var(--f-head);font-size:13px;font-weight:600;opacity:0;transform:translateY(10px);transition:.3s;pointer-events:none}
@@ -415,7 +427,7 @@
     .m-grid::before,.m-card::before{display:none}
     .m-card{grid-template-columns:1fr;gap:28px}
     .m-card:nth-child(even) .m-media{order:0}
-    .m-media,.m-card:nth-child(even) .m-media{border-radius:6px 80px 6px 6px;aspect-ratio:16/10}
+    .m-media,.m-card:nth-child(even) .m-media{border-radius:6px;aspect-ratio:16/10}
     .dir-card{grid-template-columns:1fr}
     .dir-aside{position:static;max-width:340px}
     .dir-groups{grid-template-columns:1fr}
@@ -428,6 +440,7 @@
     .stat+.stat{padding-left:0;border-left:none}
     .stat:nth-child(even){padding-left:16px;border-left:1px solid var(--line)}
     .stat:nth-child(n+3){border-top:1px solid var(--line)}
+    .stat:nth-child(3){grid-column:1/-1}
     .dir-stats{grid-template-columns:1fr 1fr}
     .dir-stat+.dir-stat{padding-left:0;border-left:none}
     .dir-stat:nth-child(even){padding-left:14px;border-left:1px solid var(--line)}
@@ -443,7 +456,6 @@
     .hero-video{display:none!important}
     *,*::before,*::after{animation:none!important}
     html{scroll-behavior:auto}
-    .reveal{transform:none;transition:none}
   }
   /* Thai text: IBM Plex Mono has no Thai glyphs and tracking pulls Thai vowels and tone marks apart,
      so Thai labels use the body face untracked. Mono and tracking stay for the English labels. */
@@ -513,10 +525,9 @@
   <div class="stats">
     <div class="wrap">
       <div class="stats-grid">
-        <div class="stat"><b><span class="count" data-count="3">0</span></b><span data-th="ภารกิจหลัก" data-en="Core Missions">ภารกิจหลัก</span></div>
-        <div class="stat"><b><span class="count" data-count="15">0</span>+</b><span data-th="ปีประสบการณ์" data-en="Years of Experience">ปีประสบการณ์</span></div>
+        <div class="stat"><b>3</b><span data-th="ภารกิจหลัก" data-en="Core Missions">ภารกิจหลัก</span></div>
+        <div class="stat"><b id="statPartners">28</b><span data-th="หน่วยงานที่เคยร่วมงาน" data-en="Organisations worked with">หน่วยงานที่เคยร่วมงาน</span></div>
         <div class="stat"><b>ISO 17024</b><span data-th="มาตรฐานสากล" data-en="Int'l Standard">มาตรฐานสากล</span></div>
-        <div class="stat"><b><span class="count" data-count="40">0</span>+</b><span data-th="บทความวิชาการ" data-en="Publications">บทความวิชาการ</span></div>
       </div>
     </div>
   </div>
@@ -527,7 +538,6 @@
 <section class="news" id="news">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="eyebrow" data-th="ข่าวสาร & ประชาสัมพันธ์" data-en="News &amp; Announcements">ข่าวสาร & ประชาสัมพันธ์</div>
       <h2 data-th="ข่าวและกิจกรรมของ CISS" data-en="CISS News &amp; Events">ข่าวและกิจกรรมของ CISS</h2>
       <p data-th="ติดตามข่าวประชาสัมพันธ์ กิจกรรม การอบรม และการเปิดรับสมัครต่าง ๆ ของศูนย์" data-en="Stay updated on the center's announcements, events, training, and open enrollments.">ติดตามข่าวประชาสัมพันธ์ กิจกรรม การอบรม และการเปิดรับสมัครต่าง ๆ ของศูนย์</p>
     </div>
@@ -543,7 +553,6 @@
   <div class="eco-cap" id="ecoCap" aria-hidden="true"></div>
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="eyebrow">Ecosystem</div>
       <h2 data-th="หนึ่งศูนย์กลาง สามภารกิจ" data-en="One Hub, Three Missions">หนึ่งศูนย์กลาง สามภารกิจ</h2>
       <p data-th="CISS ทำหน้าที่เป็นแกนกลางที่เชื่อมต่อและขับเคลื่อนทั้งสามภารกิจให้ทำงานร่วมกันอย่างไร้รอยต่อ" data-en="CISS acts as the central core that connects and drives all three missions to work together seamlessly.">CISS ทำหน้าที่เป็นแกนกลางที่เชื่อมต่อและขับเคลื่อนทั้งสามภารกิจให้ทำงานร่วมกันอย่างไร้รอยต่อ</p>
     </div>
@@ -645,7 +654,6 @@
               <path d="M9 31 l1.4 -3 l3 -1.4 l-3 -1.4 l-1.4 -3 l-1.4 3 l-3 1.4 l3 1.4 z" fill="#fff" opacity=".9"/>
             </svg>
           </div>
-          <div class="m-tag">Mission 01</div>
           <h3>Thonburi Space Economy and Engineering Innovation Center</h3>
           <div class="h-th" data-th="ศูนย์นวัตกรรมเศรษฐกิจและวิศวกรรมอวกาศธนบุรี · อวกาศบางมด" data-en="Thonburi Space">ศูนย์นวัตกรรมเศรษฐกิจและวิศวกรรมอวกาศธนบุรี · อวกาศบางมด</div>
           <p data-th="ขับเคลื่อนงานวิจัยและพัฒนาเทคโนโลยีอวกาศ ดาวเทียมขนาดเล็ก และสถานีภาคพื้นดิน พร้อมบ่มเพาะกำลังคนด้านอวกาศของประเทศ" data-en="Driving research and development in space technology, small satellites, and ground stations, while cultivating the nation's space workforce.">ขับเคลื่อนงานวิจัยและพัฒนาเทคโนโลยีอวกาศ ดาวเทียมขนาดเล็ก และสถานีภาคพื้นดิน พร้อมบ่มเพาะกำลังคนด้านอวกาศของประเทศ</p>
@@ -658,7 +666,7 @@
               <div><small data-th="ระดับความพร้อมเทคโนโลยี" data-en="Technology readiness">ระดับความพร้อมเทคโนโลยี</small><b data-th="TRL 4 → เป้าหมาย 7" data-en="TRL 4 → target 7">TRL 4 → เป้าหมาย 7</b></div>
               <div><small data-th="ขอบเขตงาน" data-en="Scope of work">ขอบเขตงาน</small><b data-th="4 องค์ประกอบ · 7 กิจกรรม" data-en="4 components · 7 activities">4 องค์ประกอบ · 7 กิจกรรม</b></div>
             </div>
-            <a class="hm-a" href="https://chirasil.github.io/thonburi-space/haps-dashboard.html" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.2 7V5a2.8 2.8 0 015.6 0v2"/></svg><span data-th="เปิด dashboard โครงการ (ต้องใช้รหัสผ่าน) →" data-en="Open the project dashboard (passphrase required) →">เปิด dashboard โครงการ (ต้องใช้รหัสผ่าน) →</span></a>
+            <a class="hm-a" href="https://chirasil.github.io/thonburi-space/haps-dashboard.html" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.2 7V5a2.8 2.8 0 015.6 0v2"/></svg><span data-th="เปิด dashboard โครงการ (ต้องใช้รหัสผ่าน)" data-en="Open the project dashboard (passphrase required)">เปิด dashboard โครงการ (ต้องใช้รหัสผ่าน)</span></a>
           </div>
           <script>(function(){var el=document.getElementById('hapsMini');if(!el)return;var s=new Date(el.dataset.start+'T00:00:00'),e=new Date(el.dataset.end+'T23:59:59'),n=new Date();var p=Math.max(0,Math.min(1,(n-s)/(e-s)));var m=(n.getFullYear()-s.getFullYear())*12+n.getMonth()-s.getMonth()+1,th,en;if(n<s){th='ยังไม่เริ่ม';en='Not started';}else if(n>e){th='ครบ 12 เดือน';en='12 months complete';}else{m=Math.min(12,Math.max(1,m));th='เดือนที่ '+m+' จาก 12';en='Month '+m+' of 12';}var b=document.getElementById('hmMonth');b.dataset.th=th;b.dataset.en=en;b.innerHTML=document.documentElement.lang==='en'?en:th;document.getElementById('hmBar').style.width=(p*100).toFixed(0)+'%';})();</script>
           <ul class="m-list">
@@ -679,7 +687,6 @@
               <path d="M15 20 l3.5 3.5 l7 -8" stroke="#f5a623" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
             </svg>
           </div>
-          <div class="m-tag">Mission 02</div>
           <h3>Professional Qualification</h3>
           <div class="h-th" data-th="การรับรองคุณวุฒิวิชาชีพ" data-en="Personnel Certification Body">การรับรองคุณวุฒิวิชาชีพ</div>
           <p data-th="องค์กรรับรองสมรรถนะของบุคคลตามมาตรฐานอาชีพ ภายใต้มาตรฐานสากล ISO/IEC 17024 ร่วมกับสถาบันคุณวุฒิวิชาชีพ (องค์การมหาชน)" data-en="A body certifying individuals' competency against occupational standards under the international ISO/IEC 17024 standard, in partnership with the Thailand Professional Qualification Institute (TPQI).">องค์กรรับรองสมรรถนะของบุคคลตามมาตรฐานอาชีพ ภายใต้มาตรฐานสากล ISO/IEC 17024 ร่วมกับสถาบันคุณวุฒิวิชาชีพ (องค์การมหาชน)</p>
@@ -703,7 +710,6 @@
               <g fill="#fff"><circle cx="20" cy="6" r="2.2"/><circle cx="20" cy="34" r="2.2"/><circle cx="6" cy="20" r="2.2"/><circle cx="34" cy="20" r="2.2"/></g>
             </svg>
           </div>
-          <div class="m-tag">Mission 03</div>
           <h3>Digital Technology &amp; Communications</h3>
           <div class="h-th" data-th="เทคโนโลยีดิจิทัลและการสื่อสาร" data-en="Digital &amp; Telecom Infrastructure">เทคโนโลยีดิจิทัลและการสื่อสาร</div>
           <p data-th="พัฒนาโครงสร้างพื้นฐานและกำลังคนด้านโครงข่ายสื่อสารโทรคมนาคม ระบบดิจิทัล IoT และซอฟต์แวร์ เพื่อรองรับอุตสาหกรรมดิจิทัล" data-en="Developing infrastructure and talent in telecommunications networks, digital systems, IoT, and software to support the digital industry.">พัฒนาโครงสร้างพื้นฐานและกำลังคนด้านโครงข่ายสื่อสารโทรคมนาคม ระบบดิจิทัล IoT และซอฟต์แวร์ เพื่อรองรับอุตสาหกรรมดิจิทัล</p>
@@ -726,7 +732,6 @@
 <section class="articles" id="articles">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="eyebrow" data-th="บทความ & องค์ความรู้" data-en="Articles &amp; Insights">บทความ & องค์ความรู้</div>
       <h2 data-th="องค์ความรู้จากภารกิจอวกาศและดิจิทัล" data-en="Knowledge from Our Space and Digital Missions">องค์ความรู้จากภารกิจอวกาศและดิจิทัล</h2>
       <p data-th="รวมบทความ งานวิจัย และองค์ความรู้ด้านนวัตกรรมอวกาศ และเทคโนโลยีดิจิทัลและการสื่อสาร — คลิกเพื่ออ่านต่อ" data-en="Articles, research and insights across space innovation and digital technology and communications — click any card to read more.">รวมบทความ งานวิจัย และองค์ความรู้ด้านนวัตกรรมอวกาศ และเทคโนโลยีดิจิทัลและการสื่อสาร — คลิกเพื่ออ่านต่อ</p>
     </div>
@@ -744,7 +749,6 @@
 <section class="director" id="director">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="eyebrow" data-th="ผู้อำนวยการศูนย์" data-en="Center Director">ผู้อำนวยการศูนย์</div>
       <h2 data-th="ผู้นำศูนย์ความเป็นเลิศ" data-en="Leading the Center of Excellence">ผู้นำศูนย์ความเป็นเลิศ</h2>
       <p data-th="ผู้เชี่ยวชาญด้านเศรษฐกิจอวกาศ วิศวกรรมโทรคมนาคม การกำกับดูแลกิจการสื่อสาร และการพัฒนากำลังคนดิจิทัล" data-en="An expert in space economy, telecommunication engineering, communications regulation, and digital workforce development.">ผู้เชี่ยวชาญด้านเศรษฐกิจอวกาศ วิศวกรรมโทรคมนาคม การกำกับดูแลกิจการสื่อสาร และการพัฒนากำลังคนดิจิทัล</p>
     </div>
@@ -775,8 +779,8 @@
 
         <div class="dir-stats">
           <div class="dir-stat"><b>Ph.D.</b><span data-th="วิศวกรรมไฟฟ้า (สหรัฐฯ)" data-en="Electrical Eng. (USA)">วิศวกรรมไฟฟ้า (สหรัฐฯ)</span></div>
-          <div class="dir-stat"><b><span class="count" data-count="40">0</span>+</b><span data-th="บทความตีพิมพ์" data-en="Publications">บทความตีพิมพ์</span></div>
-          <div class="dir-stat"><b><span class="count" data-count="2">0</span></b><span data-th="กรรมการบริษัทมหาชน" data-en="Listed-company boards">กรรมการบริษัทมหาชน</span></div>
+          <div class="dir-stat"><b>40+</b><span data-th="บทความตีพิมพ์" data-en="Publications">บทความตีพิมพ์</span></div>
+          <div class="dir-stat"><b>2</b><span data-th="กรรมการบริษัทมหาชน" data-en="Listed-company boards">กรรมการบริษัทมหาชน</span></div>
           <div class="dir-stat"><b>ISO 17024</b><span data-th="ผู้ตรวจประเมิน" data-en="Certified Assessor">ผู้ตรวจประเมิน</span></div>
         </div>
 
@@ -830,7 +834,6 @@
 <section class="partners" id="partners">
   <div class="wrap">
     <div class="sec-head">
-      <div class="eyebrow" data-th="พันธมิตร" data-en="Partners">พันธมิตร</div>
       <h2 data-th="หน่วยงานที่เคยร่วมงาน" data-en="Organisations we have worked with">หน่วยงานที่เคยร่วมงาน</h2>
       <p data-th="หน่วยงานภาครัฐ รัฐวิสาหกิจ สถาบันการศึกษา และภาคเอกชนที่ศูนย์เคยทำงานร่วมกัน" data-en="Government agencies, state enterprises, universities and companies the centre has worked with.">หน่วยงานภาครัฐ รัฐวิสาหกิจ สถาบันการศึกษา และภาคเอกชนที่ศูนย์เคยทำงานร่วมกัน</p>
     </div>
@@ -1071,24 +1074,7 @@
     });
   }
 
-  const revObs=new IntersectionObserver((entries)=>{
-    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); revObs.unobserve(e.target);} });
-  },{threshold:.14});
-  document.querySelectorAll('.reveal').forEach(el=>revObs.observe(el));
-
-  function animateCount(el){
-    const target=+el.dataset.count; const dur=1200; const t0=performance.now();
-    function step(now){
-      const p=Math.min((now-t0)/dur,1);
-      el.textContent=Math.round(target*(1-Math.pow(1-p,3)));
-      if(p<1) requestAnimationFrame(step);
-    }
-    requestAnimationFrame(step);
-  }
-  const cntObs=new IntersectionObserver((entries)=>{
-    entries.forEach(e=>{ if(e.isIntersecting){ animateCount(e.target); cntObs.unobserve(e.target);} });
-  },{threshold:.6});
-  document.querySelectorAll('.count').forEach(el=>cntObs.observe(el));
+  { const sp=document.getElementById('statPartners'), n=document.querySelectorAll('.partners .pt').length; if(sp&&n) sp.textContent=n; }
 
   async function getStored(key){
     try{ const r=await window.storage.get(key); return (r&&r.value)?r.value:null; }catch(e){ return null; }
@@ -1278,7 +1264,7 @@
   const NEWS_KEY='ciss-news';
   const NEWS_DEFAULT=[{"date":"6 มิ.ย. 2569","dateEn":"6 Jun 2026","tag":"ทุนวิจัย","tagEn":"Grant","titleTh":"ได้รับทุน บพข. พัฒนา HAPS ต้นแบบสัญชาติไทย","titleEn":"PMUC funds a Thai-built HAPS prototype","bodyTh":"CISS ร่วมกับภาควิชาวิศวกรรมเครื่องกล ภาควิชาวิศวกรรมอิเล็กทรอนิกส์และโทรคมนาคม มจธ. และบริษัท อินโนว่า เทเลคอมมิวนิเคชั่น จำกัด ในกลุ่มบริษัท เอแอลที เทเลคอม จำกัด (มหาชน)","bodyEn":"CISS with KMUTT's Mechanical and Electronic and Telecommunication Engineering departments and Innova Telecommunication, an ALT Telecom group company.","link":"https://chirasil.github.io/thonburi-space/","missions":["space"],"iso":"2026-06-06","video":"media/haps-clip.mp4","poster":"media/haps-clip.jpg","videoAi":true},{"date":"12 พ.ค. 2569","dateEn":"12 May 2026","tag":"เปิดตัว","tagEn":"Launch","titleTh":"นำเสนออวกาศบางมดต่อผู้บริหาร มจธ.","titleEn":"Thonburi Space presented to KMUTT leadership","bodyTh":"เปิดตัวทีมงานด้านอวกาศเพื่อขับเคลื่อนงานวิจัยดาวเทียมขนาดเล็กและเศรษฐกิจอวกาศ","bodyEn":"The space team was introduced to drive small-satellite research and the space economy.","link":"https://chirasil.github.io/thonburi-space/","missions":["space"],"iso":"2026-05-12"},{"date":"1 มี.ค. 2569","dateEn":"1 Mar 2026","tag":"ข่าวประชาสัมพันธ์","tagEn":"Announcement","titleTh":"โครงการยกระดับศักยภาพการแข่งขันทางเทคโนโลยีและนวัตกรรมขั้นแนวหน้า (Frontier Technology) ประจำปีงบประมาณ พ.ศ. 2569","titleEn":"Frontier Technology for Competitiveness by Regional Science Park Consortium 2026","bodyTh":"เพื่อบรรลุภารกิจด้าน Professional Qualification, Digital Technology and Communications CISS ได้รับความไว้วางใจให้จัดอบรมหลักสูตรภายใต้โครงการ Frontier Technology ของอุทยานวิทยาศาสตร์ภูมิภาค ปี 2569 จำนวน 125 คน 5 หลักสูตรคือ 1. AI for CEO, 2. AI for Finance, 3.AI for Robotics, 4. AI for Data Analytic และ 5. AI for Coding สำหรับ SME ในภูมิภาคภาคกลาง","bodyEn":"To serve the Professional Qualification and Digital Technology and Communications missions, CISS, funded by the Regional Science Park Consortium in 2026, runs five workshops for 125 participants: 1. AI for CEO, 2. AI for Finance, 3. AI for Robotics, 4. AI for Data Analytic and 5. AI for Coding, for SMEs in Thailand's central region.","missions":["pq","digital"],"iso":"2026-03-01","video":"media/frontier-clip.mp4","poster":"media/frontier-clip.jpg","videoAi":true}];
   let NEWS=[];
-  const NEWS_MS={space:{th:'ภารกิจ 01 · อวกาศบางมด',en:'Mission 01 · Thonburi Space'},pq:{th:'ภารกิจ 02 · คุณวุฒิวิชาชีพ',en:'Mission 02 · Qualification'},digital:{th:'ภารกิจ 03 · ดิจิทัลและการสื่อสาร',en:'Mission 03 · Digital & Comms'}};
+  const NEWS_MS={space:{th:'อวกาศบางมด',en:'Thonburi Space'},pq:{th:'คุณวุฒิวิชาชีพ',en:'Qualification'},digital:{th:'ดิจิทัลและการสื่อสาร',en:'Digital & Comms'}};
 
   function saveNews(){ try{ window.storage.set(NEWS_KEY, JSON.stringify(NEWS), false); }catch(e){} }
 
@@ -1311,7 +1297,7 @@
         ((n.missions||[]).length?'<div class="n-ms">'+n.missions.filter(m=>NEWS_MS[m]).map(m=>'<span>'+esc(en?NEWS_MS[m].en:NEWS_MS[m].th)+'</span>').join('')+'</div>':'')+
         '<h3>'+esc(title||'')+'</h3>'+
         (body?'<p>'+esc(body)+'</p>':'')+
-        (n.link?'<a class="n-more" href="'+esc(n.link)+'" target="_blank" rel="noopener">'+(en?'Read more':'อ่านต่อ')+' →</a>':'')+
+        (n.link?'<a class="n-more" href="'+esc(n.link)+'" target="_blank" rel="noopener">'+(en?'Read more':'อ่านต่อ')+'</a>':'')+
       '</article>';
     }).join('');
   }
@@ -1411,15 +1397,17 @@
         (tagTxt?'<span class="art-tag '+esc(a.mission||'')+'">'+esc(tagTxt)+'</span>':'')+
         '<h3>'+esc(title||'')+'</h3>'+
         (body?'<p>'+esc(body)+'</p>':'')+
-        '<span class="art-more">'+(en?'Read more':'อ่านต่อ')+' →</span>'+
+        '<span class="art-more">'+(en?'Read more':'อ่านต่อ')+'</span>'+
         '</div></a>';
     }).join('');
+    if(ARTICLES.length&&ARTICLES.length<3) artVp.dataset.n=ARTICLES.length; else delete artVp.dataset.n;
     buildDots();
   }
   function buildDots(){
     if(!artDots||!artVp) return;
     const pages=Math.max(1, Math.round((artVp.scrollWidth-artVp.clientWidth)/artVp.clientWidth)+1);
     artDots.innerHTML='';
+    artVp.parentNode.classList.toggle('still',artVp.scrollWidth<=artVp.clientWidth+2);
     for(let i=0;i<pages;i++){
       const d=document.createElement('button'); d.className='art-dot'+(i===0?' active':''); d.type='button'; d.setAttribute('aria-label',(curLang()==='en'?'Articles, page ':'บทความ หน้า ')+(i+1));
       d.addEventListener('click',()=>artVp.scrollTo({left:i*artVp.clientWidth,behavior:'smooth'}));
