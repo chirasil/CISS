@@ -2,6 +2,24 @@
   "_comment": "ไฟล์ข่าวกลางของ CISS: ทุกหน้าอ่านจากไฟล์นี้ missions = space (ภารกิจ 01), pq (02), digital (03); เว้นว่าง [] = ข่าวของศูนย์ฯ โดยรวม แสดงเฉพาะหน้าหลัก; iso = วันที่แบบ YYYY-MM-DD ใช้เรียงลำดับ; video/poster = คลิปและภาพปก (path จากโฟลเดอร์ CISS), videoAi = true เมื่อคลิปสร้างด้วย AI จะมีข้อความกำกับใต้คลิป; kind = \"update\" คือความเคลื่อนไหว/บทความของภารกิจ (หน้าหลักดึงของภารกิจ 01 และ 03 ไปแสดงในส่วนบทความ & องค์ความรู้), ไม่ใส่ kind หรือ \"news\" คือข่าวและกิจกรรม; image = ภาพประกอบ, imageAi = true เมื่อภาพสร้างด้วย AI; ทุกหน้าเรียงจากใหม่ไปเก่าตาม iso โดยอัตโนมัติ ลำดับในไฟล์ไม่มีผล รายการที่ไม่มีวันที่แน่นอนให้ใส่ sort = YYYY-MM-DD เพื่อใช้เรียงอย่างเดียว (ไม่แสดงบนหน้าเว็บ)",
   "news": [
     {
+      "date": "14 ธ.ค. 2569",
+      "dateEn": "14 Dec 2026",
+      "tag": "บทความ",
+      "tagEn": "Article",
+      "titleTh": "NASA รายงานผลผลิตทางเศรษฐกิจกว่า 7.37 หมื่นล้านดอลลาร์ในปีงบประมาณ 2025: ไทยอ่านอะไรได้จากวิธีวัด",
+      "titleEn": "NASA reports more than USD 73.7 billion in economic output for fiscal year 2025: what Thailand can read from the method",
+      "bodyTh": "อ่านรายงานผลกระทบทางเศรษฐกิจฉบับที่สี่ของ NASA และความเกี่ยวข้องกับการวัดเศรษฐกิจอวกาศของไทย",
+      "bodyEn": "Reading NASA's fourth economic impact report, and its relevance to how Thailand measures its space economy.",
+      "link": "https://chirasil.github.io/thonburi-space/nasa-economic-impact-fy2025.html",
+      "missions": [
+        "space"
+      ],
+      "iso": "2026-12-14",
+      "image": "https://chirasil.github.io/thonburi-space/images/nasa-economic-impact-fy2025.jpg",
+      "imageAi": true,
+      "kind": "update"
+    },
+    {
       "date": "10 ธ.ค. 2569",
       "dateEn": "10 Dec 2026",
       "tag": "บทความ",
