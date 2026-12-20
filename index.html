@@ -463,6 +463,23 @@
     .diagram .dg-w{display:none}.diagram .dg-m{display:block;max-width:400px;margin:0 auto}
     .eco-cap{right:20px;bottom:14px;font-size:12px}
     .director{padding:70px 0 80px}
+    /* director, phone: photo beside the name, and the four lists fold under their headings */
+    .dir-aside{display:grid;grid-template-columns:104px minmax(0,1fr);column-gap:16px;max-width:none}
+    .dir-photo{grid-row:span 2;margin:0;align-self:center}
+    .dir-photo .ava{font-size:30px}
+    .dir-aside h3{align-self:end;font-size:20px}
+    .dir-role{align-self:start;margin-bottom:0}
+    .dir-edu{grid-column:1/-1;margin-top:18px}
+    .dir-chips{grid-column:1/-1}
+    .dir-main .bio{margin-bottom:24px}
+    .dir-stats{margin-bottom:22px}
+    .dir-groups{gap:0}
+    .dir-group h4{min-height:52px;margin-bottom:0;padding:10px 0;cursor:pointer}
+    .dir-group h4::after{content:"";margin-left:auto;width:8px;height:8px;border-right:2px solid var(--leaf);border-bottom:2px solid var(--leaf);transform:rotate(45deg);transition:transform .2s;flex-shrink:0;margin-right:6px}
+    .dir-group.open h4::after{transform:rotate(-135deg)}
+    .dir-group h4:focus-visible{outline:2px solid var(--leaf);outline-offset:2px}
+    .dir-group:not(.open) ul{display:none}
+    .dir-group.open ul{padding-bottom:10px}
   }
   @media (prefers-reduced-motion: reduce){
     .hero-video{display:none!important}
@@ -798,7 +815,7 @@
         </div>
 
         <div class="dir-groups">
-          <div class="dir-group">
+          <div class="dir-group open">
             <h4><span class="gi" style="background:linear-gradient(135deg,#12805a,#0b4f5c)">🎯</span><span data-th="บทบาทปัจจุบัน" data-en="Current Roles">บทบาทปัจจุบัน</span></h4>
             <ul>
               <li data-th="ผู้อำนวยการศูนย์ CISS · องค์กรรับรองสมรรถนะบุคคล สาขา ICT" data-en="Director, CISS · ICT personnel certification body">ผู้อำนวยการศูนย์ CISS · องค์กรรับรองสมรรถนะบุคคล สาขา ICT</li>
@@ -1032,6 +1049,23 @@
   document.getElementById('burger').addEventListener('click',()=>document.getElementById('navlinks').classList.toggle('open'));
   // on mobile the open menu covers the top of the page, so close it once a link is chosen
   document.getElementById('navlinks').addEventListener('click',e=>{ if(e.target.closest('a')) e.currentTarget.classList.remove('open'); });
+  // director lists fold under their headings on phones (CSS shows them all above 620px)
+  (()=>{
+    const mq=matchMedia('(max-width:620px)');
+    const groups=[...document.querySelectorAll('.dir-group')];
+    const sync=()=>groups.forEach(g=>{
+      const h=g.querySelector('h4');
+      if(mq.matches){h.setAttribute('role','button');h.tabIndex=0;h.setAttribute('aria-expanded',g.classList.contains('open'));}
+      else{h.removeAttribute('role');h.removeAttribute('tabindex');h.removeAttribute('aria-expanded');}
+    });
+    groups.forEach(g=>{
+      const h=g.querySelector('h4');
+      const flip=()=>{ if(!mq.matches) return; g.classList.toggle('open'); sync(); };
+      h.addEventListener('click',flip);
+      h.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){e.preventDefault();flip();} });
+    });
+    mq.addEventListener('change',sync); sync();
+  })();
 
   function esc(s){ return (s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
   function curLang(){ return document.documentElement.lang==='en'?'en':'th'; }
