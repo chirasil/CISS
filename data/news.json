@@ -2,6 +2,24 @@
   "_comment": "ไฟล์ข่าวกลางของ CISS: ทุกหน้าอ่านจากไฟล์นี้ missions = space (ภารกิจ 01), pq (02), digital (03); เว้นว่าง [] = ข่าวของศูนย์ฯ โดยรวม แสดงเฉพาะหน้าหลัก; iso = วันที่แบบ YYYY-MM-DD ใช้เรียงลำดับ; video/poster = คลิปและภาพปก (path จากโฟลเดอร์ CISS), videoAi = true เมื่อคลิปสร้างด้วย AI จะมีข้อความกำกับใต้คลิป; kind = \"update\" คือความเคลื่อนไหว/บทความของภารกิจ (หน้าหลักดึงของภารกิจ 01 และ 03 ไปแสดงในส่วนบทความ & องค์ความรู้), ไม่ใส่ kind หรือ \"news\" คือข่าวและกิจกรรม; image = ภาพประกอบ, imageAi = true เมื่อภาพสร้างด้วย AI; ทุกหน้าเรียงจากใหม่ไปเก่าตาม iso โดยอัตโนมัติ ลำดับในไฟล์ไม่มีผล รายการที่ไม่มีวันที่แน่นอนให้ใส่ sort = YYYY-MM-DD เพื่อใช้เรียงอย่างเดียว (ไม่แสดงบนหน้าเว็บ)",
   "news": [
     {
+      "date": "21 ธ.ค. 2569",
+      "dateEn": "21 Dec 2026",
+      "tag": "บทความ",
+      "tagEn": "Article",
+      "titleTh": "เกาหลีใต้อบรมผู้ปฏิบัติงานอวกาศอาเซียน 13 คนจาก 10 ประเทศ รวมทั้งไทย: กำลังคนกับเศรษฐกิจอวกาศ",
+      "titleEn": "South Korea trains 13 ASEAN space practitioners from 10 countries, including Thailand: workforce and the space economy",
+      "bodyTh": "อ่านข่าวหลักสูตรอบรมด้านดาวเทียมหกวันของ KASA และความเกี่ยวข้องกับเศรษฐกิจอวกาศไทย",
+      "bodyEn": "Reading the reports on KASA's six-day satellite training course, and its relevance to Thailand's space economy.",
+      "link": "https://chirasil.github.io/thonburi-space/kasa-asean-space-training-2026.html",
+      "missions": [
+        "space"
+      ],
+      "iso": "2026-12-21",
+      "image": "https://chirasil.github.io/thonburi-space/images/kasa-asean-space-training-2026.jpg",
+      "imageAi": true,
+      "kind": "update"
+    },
+    {
       "date": "14 ธ.ค. 2569",
       "dateEn": "14 Dec 2026",
       "tag": "บทความ",
